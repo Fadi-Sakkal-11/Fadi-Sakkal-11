@@ -3,13 +3,165 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>My Site</title>
+  <title>[Your Name] | Network Security Engineer</title>
+  <meta name="description" content="Network security engineer specialising in Palo Alto Networks implementations.">
   <style>
-    body { font-family: system-ui, sans-serif; max-width: 640px; margin: 4rem auto; padding: 0 1rem; line-height: 1.6; }
+    :root {
+      --bg: #0f1419;
+      --card: #171e26;
+      --text: #e6edf3;
+      --muted: #8b98a5;
+      --accent: #3b82f6;
+      --border: #263241;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+    }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .container { max-width: 900px; margin: 0 auto; padding: 0 1.5rem; }
+    header.hero { padding: 5rem 0 3rem; border-bottom: 1px solid var(--border); }
+    header.hero h1 { font-size: 2.4rem; font-weight: 700; }
+    header.hero .title { color: var(--accent); font-size: 1.2rem; margin-top: 0.25rem; }
+    header.hero p.intro { color: var(--muted); max-width: 640px; margin-top: 1rem; }
+    .links { margin-top: 1.25rem; display: flex; gap: 1.25rem; flex-wrap: wrap; }
+    section { padding: 3rem 0; border-bottom: 1px solid var(--border); }
+    section:last-of-type { border-bottom: none; }
+    h2 { font-size: 1.5rem; margin-bottom: 1.25rem; }
+    .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1rem; }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1.25rem;
+    }
+    .card h3 { font-size: 1.05rem; }
+    .card .meta { color: var(--muted); font-size: 0.9rem; margin-top: 0.25rem; }
+    .job { margin-bottom: 1.75rem; }
+    .job h3 { font-size: 1.1rem; }
+    .job .meta { color: var(--muted); font-size: 0.95rem; }
+    ul { padding-left: 1.2rem; margin-top: 0.5rem; }
+    li { margin-bottom: 0.35rem; }
+    .tags { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+    .tag {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 0.3rem 0.8rem;
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+    footer { padding: 2rem 0; color: var(--muted); font-size: 0.9rem; text-align: center; }
   </style>
 </head>
 <body>
-  <h1>Hello, I'm [Your Name]</h1>
-  <p>Welcome to my personal site.</p>
+
+<header class="hero">
+  <div class="container">
+    <h1>[Your Name]</h1>
+    <div class="title">Network Security Engineer</div>
+    <p class="intro">
+      I design, implement and operate network security platforms, with a focus on
+      Palo Alto Networks. I help organisations move from planning to production-ready
+      security infrastructure.
+    </p>
+    <div class="links">
+      <a href="mailto:[your@email.com]">Email</a>
+      <a href="https://www.linkedin.com/in/[your-profile]">LinkedIn</a>
+    </div>
+  </div>
+</header>
+
+<section>
+  <div class="container">
+    <h2>Certifications</h2>
+    <div class="cards">
+      <div class="card">
+        <h3>Palo Alto Networks Certified Network Security Engineer (PCNSE)</h3>
+        <div class="meta">Obtained 2024</div>
+      </div>
+      <div class="card">
+        <h3>Palo Alto Networks Certified Network Security Professional</h3>
+        <div class="meta">Passed 2026</div>
+      </div>
+      <div class="card">
+        <h3>Palo Alto Networks Certified NGFW Engineer</h3>
+        <div class="meta">Passed 2026</div>
+      </div>
+      <div class="card">
+        <h3>CompTIA Security+</h3>
+      </div>
+      <div class="card">
+        <h3>Cisco Certified Network Associate (CCNA)</h3>
+      </div>
+      <div class="card">
+        <h3>AWS Certified Cloud Practitioner</h3>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="container">
+    <h2>Experience</h2>
+
+    <div class="job">
+      <h3>Network Security Consultant</h3>
+      <div class="meta">[Employer] · [Year] to present</div>
+      <ul>
+        <li>Lead Palo Alto Networks implementation projects from design through to operational readiness.</li>
+        <li>Coordinate two active customer projects, covering planning, configuration and handover.</li>
+        <li>Work with customers in German and English, including on-site engagements.</li>
+      </ul>
+    </div>
+
+    <div class="job">
+      <h3>Network Security Operations</h3>
+      <div class="meta">[Employer] · 2019 to 2023</div>
+      <ul>
+        <li>Operated and maintained Palo Alto Networks firewall environments.</li>
+        <li>Handled day-to-day security operations, configuration changes and troubleshooting.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="container">
+    <h2>Skills and Technologies</h2>
+    <div class="tags">
+      <span class="tag">Palo Alto Networks NGFW</span>
+      <span class="tag">Panorama</span>
+      <span class="tag">Prisma Access</span>
+      <span class="tag">Firewall Design</span>
+      <span class="tag">VPN and Remote Access</span>
+      <span class="tag">Network Architecture</span>
+      <span class="tag">Fortinet</span>
+      <span class="tag">Check Point</span>
+      <span class="tag">VMware Carbon Black</span>
+      <span class="tag">AWS</span>
+      <span class="tag">Project Leadership</span>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="container">
+    <h2>Contact</h2>
+    <p>Open to discussing network security projects and consulting engagements.</p>
+    <p style="margin-top: 0.75rem;"><a href="mailto:[your@email.com]">[your@email.com]</a></p>
+  </div>
+</section>
+
+<footer>
+  <div class="container">
+    &copy; 2026 [Your Name]
+  </div>
+</footer>
+
 </body>
 </html>
