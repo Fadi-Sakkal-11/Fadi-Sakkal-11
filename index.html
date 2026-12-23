@@ -248,7 +248,7 @@
     .pl-dates div { display: flex; gap: 14px; }
     .pl-dates dt { flex: 0 0 74px; color: var(--muted); }
     .pl-dates dd { margin: 0; }
-    .pl-stats { list-style: none; margin: 24px 0 0; padding: 18px 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+    .pl-stats { list-style: none; margin: 24px 0 0; padding: 18px 0; display: grid; grid-template-columns: repeat(5, 1fr); gap: 12px; border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
     .pl-stats b { display: block; font-size: 1.9rem; line-height: 1.1; font-weight: 800; font-variant-numeric: tabular-nums; }
     .pl-stats span { color: var(--muted); font-size: .9rem; }
     .pl-cols { display: grid; grid-template-columns: 1.5fr 1fr; gap: 36px; margin-top: 20px; }
@@ -260,7 +260,7 @@
     .pl-titles h4 { margin: 7px 0 8px; font-size: .95rem; }
     .pl-titles ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; font-size: .95rem; }
     .pl-note { margin: 22px 0 0; max-width: 68ch; line-height: 1.6; }
-    @media (max-width: 640px) { .player { padding: 20px 16px; } .pl-cols { grid-template-columns: 1fr; gap: 18px; } .pl-stats b { font-size: 1.5rem; } .pl-shirt { width: 72px; height: 72px; } }
+    @media (max-width: 640px) { .player { padding: 20px 16px; } .pl-cols { grid-template-columns: 1fr; gap: 18px; } .pl-stats { grid-template-columns: repeat(3, 1fr); gap: 16px 12px; } .pl-stats b { font-size: 1.5rem; } .pl-shirt { width: 72px; height: 72px; } }
     .soon { border: 1px dashed var(--border); border-radius: 16px; padding: 28px 20px; text-align: center; color: var(--muted); }
     .qt-list:empty { display: none; }
     .subtabs { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 30px; }
@@ -675,6 +675,7 @@
         <ul class="pl-stats">
           <li><b>150</b><span>matches</span></li>
           <li><b>53</b><span>goals</span></li>
+          <li><b>27</b><span>assists</span></li>
           <li><b>4</b><span>seasons</span></li>
           <li><b>6</b><span>titles</span></li>
         </ul>
