@@ -210,10 +210,48 @@
     /* Beyond work */
     .bw-head { display: flex; align-items: center; gap: .9rem; }
     .club-logo { height: 48px; width: auto; }
-    .photo { margin: 0; }
-    .photo img { display: block; width: 100%; height: auto; border-radius: 12px; border: 1px solid var(--border); }
-    .photo figcaption { color: var(--muted); font-size: .85rem; margin-top: .6rem; }
+    .ph-intro{color:var(--muted);margin:0 0 18px;font-size:.98rem}
+    .ph-intro strong{color:var(--text);font-weight:600}
+    .photo{margin:0 0 28px;background:var(--card);border:1px solid var(--border);border-radius:18px;overflow:hidden;box-shadow:0 10px 30px rgba(0,0,0,.25)}
+    .photo img{display:block;width:100%;height:auto}
+    .photo figcaption{padding:16px 18px 18px}
+    .ph-title{font-size:1.1rem;font-weight:600;color:var(--text);letter-spacing:.01em}
+    .ph-title::after{content:"";display:block;width:36px;height:2px;margin-top:8px;background:linear-gradient(90deg,var(--accent-2),var(--accent));border-radius:2px}
+    .ph-desc{margin:10px 0 0;color:var(--muted);font-size:.95rem;line-height:1.5}
+    .ph-desc em{opacity:.75}
+    .ph-loc{display:inline-flex;align-items:center;gap:6px;white-space:nowrap;color:var(--text);font-size:.9rem;margin-left:4px}
+    .ph-loc .flag{width:20px;height:13px;border-radius:2px;box-shadow:0 0 0 1px rgba(255,255,255,.12);flex:0 0 auto}
+    .card[data-badge] { cursor: pointer; }
+    .card[data-badge]:focus-visible { outline: 2px solid var(--accent-2); outline-offset: 3px; }
+    .cert-ico { width: 26px; height: 26px; display: block; margin-bottom: .6rem; fill: none; stroke: var(--accent-2); stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+    .cm { position: fixed; inset: 0; background: rgba(5,8,14,.72); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); display: flex; align-items: center; justify-content: center; z-index: 50; padding: 20px; }
+    .cm[hidden] { display: none !important; }
+    .cm-box { background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 1.6rem 1.4rem 1.2rem; max-width: 420px; width: 100%; text-align: center; position: relative; box-shadow: 0 20px 50px rgba(0,0,0,.45); }
+    .cm-box h3 { margin: 0 2rem 1rem; font-size: 1.02rem; color: var(--text); }
+    .cm-badge { min-height: 280px; display: flex; align-items: center; justify-content: center; }
+    .cm-img { min-height: 160px; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+    .cm-img img { max-width: 240px; width: 100%; height: auto; }
+    .cm-missing { color: var(--muted); font-size: .9rem; margin: .5rem 0; }
+    .cm-link { display: inline-block; margin-top: 1rem; color: var(--accent-2); text-decoration: none; font-weight: 600; }
+    .cm-x { position: absolute; top: 6px; right: 10px; background: none; border: 0; color: var(--text); font-size: 1.7rem; line-height: 1; cursor: pointer; padding: 4px 8px; }
     .chess-icon { width: 48px; height: 48px; flex: 0 0 48px; }
+    .bk-h { margin: 28px 0 14px; font-size: 1.05rem; color: var(--accent-2); letter-spacing: .02em; }
+    .book { display: flex; gap: 18px; align-items: flex-start; background: var(--card); border: 1px solid var(--border); border-radius: 18px; padding: 16px; box-shadow: 0 10px 30px rgba(0,0,0,.25); }
+    .cover { flex: 0 0 96px; height: 144px; border-radius: 4px 12px 12px 4px; display: flex; align-items: center; justify-content: center; text-align: center; padding: 8px; color: #fff; font-weight: 600; font-size: .8rem; background: linear-gradient(160deg, #1d4f8b, #0b1017); box-shadow: inset 6px 0 0 rgba(255,255,255,.12), 0 8px 18px rgba(0,0,0,.35); }
+    .cover.c1 { background: linear-gradient(160deg, #3b82f6, #1e3a8a); }
+    .cover.c2 { background: linear-gradient(160deg, #22d3ee, #0e7490); }
+    .book-body { flex: 1; min-width: 0; }
+    .bk-title { font-weight: 600; font-size: 1.05rem; color: var(--text); }
+    .bk-meta { color: var(--muted); font-size: .88rem; margin-top: 2px; }
+    .bk-note { color: var(--muted); font-size: .95rem; margin: 10px 0 12px; }
+    .bk-note em { opacity: .75; }
+    .bk-progress { height: 6px; border-radius: 999px; background: rgba(255,255,255,.08); overflow: hidden; }
+    .bk-progress span { display: block; height: 100%; border-radius: 999px; background: linear-gradient(90deg, var(--accent-2), var(--accent)); }
+    .read-list { list-style: none; padding: 0; margin: 0; }
+    .read-list li { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 14px 0; border-bottom: 1px solid var(--border); }
+    .read-list li:last-child { border-bottom: 0; }
+    .stars { color: #fbbf24; letter-spacing: .15em; font-size: 1rem; white-space: nowrap; }
+    @media (max-width: 520px) { .book { flex-direction: column; } .cover { flex: 0 0 auto; width: 110px; height: 165px; } }
     [hidden] { display: none !important; }
     .tabs { position: sticky; top: 0; z-index: 4; background: rgba(11,16,23,.75); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); border-bottom: 1px solid var(--border); }
     .tabs .container { display: flex; gap: .45rem; overflow-x: auto; padding-top: .7rem; padding-bottom: .7rem; scrollbar-width: none; }
@@ -340,6 +378,7 @@
     <button type="button" data-tab="skills">Skills</button>
     <button type="button" data-tab="beyond">Beyond Work</button>
     <button type="button" data-tab="photography">Photography</button>
+    <button type="button" data-tab="books">Books</button>
     <button type="button" data-tab="contact">Contact</button>
   </div>
 </nav>
@@ -348,40 +387,40 @@
   <div class="container">
     <h2 class="reveal">Certifications</h2>
     <div class="cards">
-      <div class="card palo reveal d1">
-        <h3>Palo Alto Networks Certified Network Security Professional</h3>
+      <div class="card palo reveal d1 cert" role="button" tabindex="0" data-badge="badges/pan-nsp.png" data-credly="https://www.credly.com/badges/c505c6f2-e102-431f-925e-a1e8f06035a9" data-title="Certified Network Security Professional"">
+        <svg class="cert-ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="1.5"/><path d="M3 10h18M3 14.5h18M9 5v5M15 10v9M9 14.5v4.5"/></svg><h3>Palo Alto Networks Certified Network Security Professional</h3>
         <div class="meta">Issued Nov 2026</div>
       </div>
-      <div class="card palo reveal d2">
-        <h3>Palo Alto Networks Certified Next-Generation Firewall Engineer</h3>
+      <div class="card palo reveal d2 cert" role="button" tabindex="0" data-badge="badges/pan-ngfw.png" data-credly="https://www.credly.com/badges/36c4163b-4f2a-4ef6-9071-1ad6c777629f" data-title="Next-Generation Firewall Engineer"">
+        <svg class="cert-ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="1.5"/><path d="M3 10h18M3 14.5h18M9 5v5M15 10v9M9 14.5v4.5"/></svg><h3>Palo Alto Networks Certified Next-Generation Firewall Engineer</h3>
         <div class="meta">Issued Nov 2026</div>
       </div>
-      <div class="card palo reveal d3">
-        <h3>Palo Alto Networks Certified Cybersecurity Practitioner</h3>
+      <div class="card palo reveal d3 cert" role="button" tabindex="0" data-badge="badges/pan-cyber.png" data-credly="https://www.credly.com/badges/a07fb306-087e-4812-b2fc-479df2ba98b6" data-title="Certified Cybersecurity Practitioner"">
+        <svg class="cert-ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="1.5"/><path d="M3 10h18M3 14.5h18M9 5v5M15 10v9M9 14.5v4.5"/></svg><h3>Palo Alto Networks Certified Cybersecurity Practitioner</h3>
         <div class="meta">Issued Nov 2026</div>
       </div>
-      <div class="card palo reveal d1">
-        <h3>Palo Alto Networks Certified Network Security Engineer (PCNSE)</h3>
+      <div class="card palo reveal d1 cert" role="button" tabindex="0" data-badge="badges/pan-pcnse.png" data-credly="https://www.credly.com/badges/861360c6-f94e-44aa-a3d6-93fdef03c94c" data-title="(PCNSE)"">
+        <svg class="cert-ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="1.5"/><path d="M3 10h18M3 14.5h18M9 5v5M15 10v9M9 14.5v4.5"/></svg><h3>Palo Alto Networks Certified Network Security Engineer (PCNSE)</h3>
         <div class="meta">Issued Nov 2024 · Expired Nov 2026</div>
       </div>
-      <div class="card cisco reveal d1">
-        <h3>Cisco Certified Network Associate (CCNA)</h3>
+      <div class="card cisco reveal d1 cert" role="button" tabindex="0" data-badge="badges/cisco-ccna.png" data-credly="https://www.credly.com/badges/cbf3b145-92eb-4d06-844c-0143d547cbf4" data-title="Cisco Certified Network Associate"">
+        <svg class="cert-ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="12" width="18" height="7" rx="2"/><path d="M7 12V8.5M17 12V8.5M5 8.5h4M15 8.5h4M7 15.5h.01M11 15.5h6"/></svg><h3>Cisco Certified Network Associate (CCNA)</h3>
         <div class="meta">Issued Jun 2019 · Expires Apr 2028</div>
       </div>
-      <div class="card comptia reveal d2">
-        <h3>CompTIA Security+</h3>
+      <div class="card comptia reveal d2 cert" role="button" tabindex="0" data-badge="badges/comptia-secplus.png" data-credly="https://www.credly.com/badges/2c54474b-e17f-49fe-bcb4-312aed1af1be" data-title="CompTIA Security+"">
+        <svg class="cert-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7 3v5c0 4.5-3 8-7 10-4-2-7-5.5-7-10V6z"/></svg><h3>CompTIA Security+</h3>
         <div class="meta">Issued Jul 2026</div>
       </div>
-      <div class="card aws reveal d3">
-        <h3>AWS Certified Cloud Practitioner</h3>
+      <div class="card aws reveal d3 cert" role="button" tabindex="0" data-badge="badges/aws-ccp.png" data-credly="https://www.credly.com/badges/6758595d-105b-4b3b-9e0d-cc554ae21a98" data-title="AWS Certified Cloud Practitioner"">
+        <svg class="cert-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 18h10a4 4 0 0 0 .5-8 6 6 0 0 0-11.5 1.5A3.5 3.5 0 0 0 7 18z"/></svg><h3>AWS Certified Cloud Practitioner</h3>
         <div class="meta">Issued Mar 2024</div>
       </div>
-      <div class="card palo expired reveal d1">
-        <h3>Palo Alto Networks Certified Network Security Administrator</h3>
+      <div class="card palo expired reveal d1 cert" role="button" tabindex="0" data-badge="badges/pan-nsa.png" data-credly="https://www.credly.com/badges/121e689c-5a1f-4909-9658-83aae60c952d" data-title="Network Security Administrator"">
+        <svg class="cert-ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="1.5"/><path d="M3 10h18M3 14.5h18M9 5v5M15 10v9M9 14.5v4.5"/></svg><h3>Palo Alto Networks Certified Network Security Administrator</h3>
         <div class="meta">Issued Jun 2020 · Expired Jun 2022</div>
       </div>
-      <div class="card checkpoint expired reveal d3">
-        <h3>Check Point Certified Security Administrator (CCSA R81)</h3>
+      <div class="card checkpoint expired reveal d3 cert" role="button" tabindex="0" data-badge="badges/checkpoint-ccsa.png" data-credly="https://www.credly.com/badges/4891eee7-36c5-4b67-b9a5-b22f76708ff0" data-title="Check Point Certified Security Administrator"">
+        <svg class="cert-ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><h3>Check Point Certified Security Administrator (CCSA R81)</h3>
         <div class="meta">Issued Jul 2023 · Expired Jul 2025</div>
       </div>
     </div>
@@ -465,15 +504,24 @@
     <div class="cards">
       <div class="card reveal d1">
         <div class="bw-head">
-          <img class="club-logo" src="fc-bayern-logo.png" alt="FC Bayern München logo"
-               onerror="this.outerHTML='<span class=&quot;club-badge&quot;>FCB</span>'">
+          <svg class="chess-icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="#22d3ee" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M7 6H4.5a2.5 2.5 0 0 0 2.5 4M17 6h2.5a2.5 2.5 0 0 1-2.5 4"/><path d="M12 14v3M9 17h6M8 20.5h8"/></svg>
           <h3>FC Bayern München</h3>
         </div>
         <div class="meta" style="color: var(--muted); margin-top: .6rem;">Supporter of the club.</div>
       </div>
       <div class="card reveal d2">
-        <h3>Photography</h3>
-        <div class="meta" style="color: var(--muted); margin-top: .3rem;">Amateur photographer with a Nikon Z fc.</div>
+        <div class="bw-head">
+          <svg class="chess-icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="#22d3ee" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h4l2-3h6l2 3h4v11H3z"/><circle cx="12" cy="13" r="3.5"/></svg>
+          <h3>Photography</h3>
+        </div>
+        <div class="meta" style="color: var(--muted); margin-top: .6rem;">Amateur photographer with a Nikon Z fc.</div>
+      </div>
+      <div class="card reveal d1">
+        <div class="bw-head">
+          <svg class="chess-icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="#22d3ee" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h11a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6z"/><path d="M6 17h13"/><path d="M9 7h6M9 10.5h4"/><path d="M14.5 3v6l1.25-1 1.25 1V3"/></svg>
+          <h3>Reading</h3>
+        </div>
+        <div class="meta" style="color: var(--muted); margin-top: .6rem;">What I am reading now and what I have finished. <a href="#books" style="color: var(--accent-2);">See my books</a></div>
       </div>
       <div class="card reveal d3">
         <div class="bw-head">
@@ -489,14 +537,45 @@
 <section class="tab-panel" id="photography">
   <div class="container">
     <h2 class="reveal">Photography</h2>
+    <p class="ph-intro reveal">Shot with my <strong>Nikon Z fc</strong>.</p>
     <figure class="photo">
       <img src="photos/allianz-arena.jpg" alt="Interior of the Allianz Arena with red seats and a large Beckenbauer shirt banner">
-      <figcaption>Allianz Arena, Munich. Taken with a Nikon Z fc.</figcaption>
+      <figcaption>
+        <div class="ph-title">Allianz Arena</div>
+        <p class="ph-desc"><em>Add a short description of this photo.</em> <span class="ph-loc">Munich &ndash; Germany <svg class="flag" viewBox="0 0 5 3" role="img" aria-label="German flag" preserveAspectRatio="none"><rect width="5" height="1" fill="#000000"/><rect y="1" width="5" height="1" fill="#DD0000"/><rect y="2" width="5" height="1" fill="#FFCE00"/></svg></span></p>
+      </figcaption>
     </figure>
     <figure class="photo">
       <img src="photos/varna-cat.jpg" alt="A tabby cat sitting on a stone bench on a tree-lined street in Varna">
-      <figcaption>A cat in Varna, Bulgaria.</figcaption>
+      <figcaption>
+        <div class="ph-title">Cat in Varna</div>
+        <p class="ph-desc"><em>Add a short description of this photo.</em> <span class="ph-loc">Varna &ndash; Bulgaria <svg class="flag" viewBox="0 0 3 2" role="img" aria-label="Bulgarian flag" preserveAspectRatio="none"><rect width="3" height="0.667" fill="#FFFFFF"/><rect y="0.667" width="3" height="0.667" fill="#00966E"/><rect y="1.333" width="3" height="0.667" fill="#D62612"/></svg></span></p>
+      </figcaption>
     </figure>
+  </div>
+</section>
+
+<section class="tab-panel" id="books">
+  <div class="container">
+    <h2 class="reveal">Books</h2>
+    <p class="ph-intro reveal">What I am reading now, and what I have finished.</p>
+
+    <h3 class="bk-h reveal">Currently reading</h3>
+    <article class="book reveal">
+      <div class="cover c1"><span>Book title</span></div>
+      <div class="book-body">
+        <div class="bk-title">Book title</div>
+        <div class="bk-meta">Author &middot; Started Dec 2026</div>
+        <p class="bk-note"><em>Add a short note on what you are taking from it.</em></p>
+        <div class="bk-progress" aria-label="Progress: 40 percent"><span style="width: 40%"></span></div>
+      </div>
+    </article>
+
+    <h3 class="bk-h reveal">Read</h3>
+    <ul class="read-list">
+      <li class="reveal"><div><div class="bk-title">Book title</div><div class="bk-meta">Author &middot; 2026</div></div><span class="stars" aria-label="Rated 4 of 5">&#9733;&#9733;&#9733;&#9733;&#9734;</span></li>
+      <li class="reveal"><div><div class="bk-title">Book title</div><div class="bk-meta">Author &middot; 2026</div></div><span class="stars" aria-label="Rated 5 of 5">&#9733;&#9733;&#9733;&#9733;&#9733;</span></li>
+    </ul>
   </div>
 </section>
 
@@ -711,7 +790,18 @@
       for (i = 0; i < hubs.length; i++) {
         if (Math.hypot(hubs[i].x - mx, hubs[i].y - my) < 24) { found = hubs[i]; break; }
       }
+      // Only highlight a hub when the pointer is on empty background, not over page content
+      if (found && overContent()) found = null;
       if (found !== hover) setHover(found);
+    }
+
+    function overContent() {
+      var els = document.querySelectorAll('.container *');
+      for (var k = 0; k < els.length; k++) {
+        var r = els[k].getBoundingClientRect();
+        if (r.width && r.height && mx >= r.left && mx <= r.right && my >= r.top && my <= r.bottom) return true;
+      }
+      return false;
     }
 
     var timer = null;
@@ -744,7 +834,9 @@
         b.classList.toggle('active', on);
         b.setAttribute('aria-selected', on ? 'true' : 'false');
       });
-      if (location.hash !== '#' + id) history.replaceState(null, '', '#' + id);
+      if (location.hash !== '#' + id) {
+        try { history.replaceState(null, '', '#' + id); } catch (e) { /* sandboxed preview: keep the tab, skip the URL update */ }
+      }
       if (scroll) {
         var bar = document.querySelector('.tabs');
         if (window.scrollY > bar.offsetTop) window.scrollTo({ top: bar.offsetTop, behavior: 'smooth' });
@@ -755,6 +847,62 @@
     });
     window.addEventListener('hashchange', function () { show(location.hash.slice(1), false); });
     show(location.hash.slice(1), false);
+  })();
+</script>
+<div id="certModal" class="cm" hidden role="dialog" aria-modal="true" aria-labelledby="cmTitle">
+  <div class="cm-box">
+    <button type="button" class="cm-x" aria-label="Close">&times;</button>
+    <h3 id="cmTitle"></h3>
+    <div class="cm-badge" id="cmBadge">
+<div class="cm-embed" data-id="c505c6f2-e102-431f-925e-a1e8f06035a9" hidden><div data-iframe-width="150" data-iframe-height="270" data-share-badge-id="c505c6f2-e102-431f-925e-a1e8f06035a9" data-share-badge-host="https://www.credly.com"></div></div>
+<div class="cm-embed" data-id="861360c6-f94e-44aa-a3d6-93fdef03c94c" hidden><div data-iframe-width="150" data-iframe-height="270" data-share-badge-id="861360c6-f94e-44aa-a3d6-93fdef03c94c" data-share-badge-host="https://www.credly.com"></div></div>
+<div class="cm-embed" data-id="36c4163b-4f2a-4ef6-9071-1ad6c777629f" hidden><div data-iframe-width="150" data-iframe-height="270" data-share-badge-id="36c4163b-4f2a-4ef6-9071-1ad6c777629f" data-share-badge-host="https://www.credly.com"></div></div>
+<div class="cm-embed" data-id="a07fb306-087e-4812-b2fc-479df2ba98b6" hidden><div data-iframe-width="150" data-iframe-height="270" data-share-badge-id="a07fb306-087e-4812-b2fc-479df2ba98b6" data-share-badge-host="https://www.credly.com"></div></div>
+<div class="cm-embed" data-id="121e689c-5a1f-4909-9658-83aae60c952d" hidden><div data-iframe-width="150" data-iframe-height="270" data-share-badge-id="121e689c-5a1f-4909-9658-83aae60c952d" data-share-badge-host="https://www.credly.com"></div></div>
+<div class="cm-embed" data-id="cbf3b145-92eb-4d06-844c-0143d547cbf4" hidden><div data-iframe-width="150" data-iframe-height="270" data-share-badge-id="cbf3b145-92eb-4d06-844c-0143d547cbf4" data-share-badge-host="https://www.credly.com"></div></div>
+<div class="cm-embed" data-id="2c54474b-e17f-49fe-bcb4-312aed1af1be" hidden><div data-iframe-width="150" data-iframe-height="270" data-share-badge-id="2c54474b-e17f-49fe-bcb4-312aed1af1be" data-share-badge-host="https://www.credly.com"></div></div>
+<div class="cm-embed" data-id="6758595d-105b-4b3b-9e0d-cc554ae21a98" hidden><div data-iframe-width="150" data-iframe-height="270" data-share-badge-id="6758595d-105b-4b3b-9e0d-cc554ae21a98" data-share-badge-host="https://www.credly.com"></div></div>
+<div class="cm-embed" data-id="4891eee7-36c5-4b67-b9a5-b22f76708ff0" hidden><div data-iframe-width="150" data-iframe-height="270" data-share-badge-id="4891eee7-36c5-4b67-b9a5-b22f76708ff0" data-share-badge-host="https://www.credly.com"></div></div>
+</div>
+    <script type="text/javascript" async src="//cdn.credly.com/assets/utilities/embed.js"></script>
+    <a id="cmLink" class="cm-link" target="_blank" rel="noopener" href="https://www.credly.com/users/fadi-sakkal11">View on Credly &nearr;</a>
+  </div>
+</div>
+<script>
+  // Certification cards open the matching Credly badge (embedded at page load).
+  (function () {
+    var modal = document.getElementById('certModal');
+    var title = document.getElementById('cmTitle');
+    var link = document.getElementById('cmLink');
+    var closeBtn = modal.querySelector('.cm-x');
+    var lastFocus = null;
+    function showOnly(id) {
+      document.querySelectorAll('.cm-embed').forEach(function (el) {
+        el.hidden = el.getAttribute('data-id') !== id;
+      });
+    }
+    function open(card) {
+      lastFocus = card;
+      title.textContent = card.getAttribute('data-title') || '';
+      var url = card.getAttribute('data-credly') || 'https://www.credly.com/users/fadi-sakkal11';
+      link.href = url;
+      showOnly(url.split('/').pop());
+      modal.hidden = false;
+      closeBtn.focus();
+    }
+    function close() {
+      modal.hidden = true;
+      if (lastFocus) lastFocus.focus();
+    }
+    document.querySelectorAll('.card[data-badge]').forEach(function (card) {
+      card.addEventListener('click', function () { open(card); });
+      card.addEventListener('keydown', function (e) {
+        if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(card); }
+      });
+    });
+    closeBtn.addEventListener('click', close);
+    modal.addEventListener('click', function (e) { if (e.target === modal) close(); });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !modal.hidden) close(); });
   })();
 </script>
 </body>
