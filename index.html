@@ -237,6 +237,30 @@
     .song dt { color: var(--muted); flex: 0 0 74px; }
     .song-link { display: inline-block; margin-top: 8px; color: var(--accent-2); }
     @media (max-width: 640px) { .song { flex-direction: column; align-items: stretch; } .song-player { flex: none; width: 100%; } .song-info { flex: none; padding: 0 4px 4px; } .song { gap: 14px; } }
+    .card-link { cursor: pointer; pointer-events: auto; }
+    .player { background: var(--card); border: 1px solid var(--border); border-radius: 18px; padding: 26px; }
+    .player + .player { margin-top: 18px; }
+    .pl-head { display: flex; align-items: center; gap: 20px; }
+    .pl-shirt { flex: none; width: 92px; height: 92px; }
+    .pl-head h3 { font-size: 1.5rem; line-height: 1.2; }
+    .pl-sub { margin: 4px 0 0; color: var(--muted); }
+    .pl-dates { margin: 22px 0 0; display: grid; gap: 6px; }
+    .pl-dates div { display: flex; gap: 14px; }
+    .pl-dates dt { flex: 0 0 74px; color: var(--muted); }
+    .pl-dates dd { margin: 0; }
+    .pl-stats { list-style: none; margin: 24px 0 0; padding: 18px 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+    .pl-stats b { display: block; font-size: 1.9rem; line-height: 1.1; font-weight: 800; font-variant-numeric: tabular-nums; }
+    .pl-stats span { color: var(--muted); font-size: .9rem; }
+    .pl-cols { display: grid; grid-template-columns: 1.5fr 1fr; gap: 36px; margin-top: 20px; }
+    .pl-table { width: 100%; border-collapse: collapse; font-size: .95rem; align-self: start; }
+    .pl-table th, .pl-table td { padding: 7px 0; text-align: right; font-variant-numeric: tabular-nums; }
+    .pl-table th:first-child { text-align: left; font-weight: 400; }
+    .pl-table thead th { color: var(--muted); font-weight: 400; font-size: .86rem; }
+    .pl-table tbody tr { border-top: 1px solid var(--border); }
+    .pl-titles h4 { margin: 7px 0 8px; font-size: .95rem; }
+    .pl-titles ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; font-size: .95rem; }
+    .pl-note { margin: 22px 0 0; max-width: 68ch; line-height: 1.6; }
+    @media (max-width: 640px) { .player { padding: 20px 16px; } .pl-cols { grid-template-columns: 1fr; gap: 18px; } .pl-stats b { font-size: 1.5rem; } .pl-shirt { width: 72px; height: 72px; } }
     .soon { border: 1px dashed var(--border); border-radius: 16px; padding: 28px 20px; text-align: center; color: var(--muted); }
     .qt-list:empty { display: none; }
     .subtabs { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 30px; }
@@ -579,6 +603,7 @@
     <h2 class="reveal">Beyond Work</h2>
     <nav class="subtabs" aria-label="Beyond Work sections">
       <button type="button" data-sub="overview">Overview</button>
+      <button type="button" data-sub="fcbayern">FC Bayern</button>
       <button type="button" data-sub="photography">Photography</button>
       <button type="button" data-sub="books">Books</button>
       <button type="button" data-sub="music">Music</button>
@@ -586,12 +611,12 @@
     </nav>
     <div class="sub-panel" id="overview">
     <div class="cards">
-      <div class="card reveal d1">
+      <div class="card reveal d1 card-link">
         <div class="bw-head">
           <svg class="chess-icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="#22d3ee" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M7 6H4.5a2.5 2.5 0 0 0 2.5 4M17 6h2.5a2.5 2.5 0 0 1-2.5 4"/><path d="M12 14v3M9 17h6M8 20.5h8"/></svg>
           <h3>FC Bayern München</h3>
         </div>
-        <div class="meta" style="color: var(--muted); margin-top: .6rem;">Supporter of the club.</div>
+        <div class="meta" style="color: var(--muted); margin-top: .6rem;">Supporter of the club. <a href="#fcbayern" style="color: var(--accent-2);">See my favourite players</a></div>
       </div>
       <div class="card reveal d2">
         <div class="bw-head">
@@ -629,6 +654,52 @@
         <div class="meta" style="color: var(--muted); margin-top: .6rem;">Words I live by. <a href="#quotes" style="color: var(--accent-2);">See my quotes</a></div>
       </div>
     </div>
+    </div>
+    <div class="sub-panel" id="fcbayern" hidden>
+      <h2 class="reveal">Favourite Bayern players of all time</h2>
+      <p class="ph-intro reveal">My personal list, with their time at the club in numbers.</p>
+      <!-- One player = one <article class="player">. Copy the block to add the next one. -->
+      <article class="player reveal">
+        <div class="pl-head">
+          <svg class="pl-shirt" viewBox="0 0 100 100" role="img" aria-label="Red shirt with number 18"><path d="M34 10 L12 22 L4 46 L21 51 L24 42 V92 H76 V42 L79 51 L96 46 L88 22 L66 10 C62 19 38 19 34 10 Z" fill="#c8102e" stroke="#ffffff" stroke-opacity=".55" stroke-width="1.600" stroke-linejoin="round"/><text x="50" y="69" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-weight="800" font-size="36" fill="#ffffff">18</text></svg>
+          <div>
+            <h3>Miroslav Klose</h3>
+            <p class="pl-sub">Striker &middot; Germany &middot; born 9 June 1978</p>
+          </div>
+        </div>
+        <dl class="pl-dates">
+          <div><dt>Signed</dt><dd>28 June 2007, from Werder Bremen</dd></div>
+          <div><dt>Contract</dt><dd>Four years, to 30 June 2011</dd></div>
+          <div><dt>Left for</dt><dd>Lazio, summer 2011</dd></div>
+        </dl>
+        <ul class="pl-stats">
+          <li><b>150</b><span>matches</span></li>
+          <li><b>53</b><span>goals</span></li>
+          <li><b>4</b><span>seasons</span></li>
+          <li><b>6</b><span>titles</span></li>
+        </ul>
+        <div class="pl-cols">
+          <table class="pl-table">
+            <thead><tr><th scope="col">Competition</th><th scope="col">Matches</th><th scope="col">Goals</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Bundesliga</th><td>98</td><td>24</td></tr>
+              <tr><th scope="row">European cups</th><td>30</td><td>14</td></tr>
+              <tr><th scope="row">DFB-Pokal</th><td>19</td><td>13</td></tr>
+              <tr><th scope="row">Ligapokal and Supercup</th><td>3</td><td>2</td></tr>
+            </tbody>
+          </table>
+          <div class="pl-titles">
+            <h4>Titles with Bayern</h4>
+            <ul>
+              <li>Bundesliga 2008, 2010</li>
+              <li>DFB-Pokal 2008, 2010</li>
+              <li>Ligapokal 2007</li>
+              <li>DFL-Supercup 2010</li>
+            </ul>
+          </div>
+        </div>
+        <p class="pl-note"><strong>For Germany:</strong> 137 matches, 71 goals and world champion in 2014. His 16 World Cup goals were the record until 2026.</p>
+      </article>
     </div>
     <div class="sub-panel" id="photography" hidden>
     <h2 class="reveal">Photography</h2>
@@ -1074,6 +1145,10 @@
     });
     subButtons.forEach(function (b) {
       b.addEventListener('click', function () { show(b.getAttribute('data-sub'), false); });
+    });
+    document.querySelector('.card-link').addEventListener('click', function (e) {
+      if (e.target.closest('a')) { return; }
+      show('fcbayern', false);
     });
     window.addEventListener('hashchange', function () { show(location.hash.slice(1), false); });
     show(location.hash.slice(1), false);
