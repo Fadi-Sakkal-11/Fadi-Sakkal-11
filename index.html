@@ -211,6 +211,7 @@
     .bw-head { display: flex; align-items: center; gap: .9rem; }
     .subtabs { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 30px; }
     .subtabs button { font: inherit; font-size: .86rem; padding: .5rem 1rem; border-radius: 999px; border: 1px solid rgba(34,211,238,.28); background: transparent; color: var(--muted); cursor: pointer; }
+    .subtabs, .sub-panel a, .hq { pointer-events: auto; }
     .subtabs button:hover { color: var(--text); }
     .subtabs button.active { background: var(--accent-2); color: #06202a; border-color: transparent; font-weight: 700; }
     .sub-panel[hidden] { display: none; }
@@ -246,14 +247,17 @@
     .cm-badge::before { content: ""; position: absolute; width: 360px; height: 360px; border-radius: 50%; background: radial-gradient(circle, rgba(34,211,238,.22) 0%, rgba(184,134,43,.10) 45%, transparent 70%); pointer-events: none; }
     .cm-hero { display: flex; gap: 24px; align-items: center; text-align: left; padding-top: .4rem; }
     .cm-ring { flex: 0 0 auto; position: relative; border-radius: 22px; padding: 6px; background: radial-gradient(circle at 50% 40%, rgba(245,210,122,.28) 0%, rgba(34,211,238,.10) 60%, transparent 80%); }
+    .cm-embed:not([hidden]) { height: 318px; overflow: hidden; align-items: flex-start; }
     .cm-txt { min-width: 0; flex: 1 1 0; }
+    .cm-txt .cm-verified { display: flex; width: fit-content; }
     .cm-txt h3 { margin: 0 0 8px; font-size: 1.08rem; line-height: 1.35; text-align: left; }
     .cm-issuer { color: var(--gold, #f5d27a); font-size: .78rem; letter-spacing: .1em; text-transform: uppercase; margin: 0 0 6px; }
     .cm-txt .cm-verified { margin: 0 0 16px; }
     .cm-txt .cm-link { margin-top: 0; }
     @media (max-width: 560px) {
       .cm-hero { flex-direction: column; text-align: center; }
-      .cm-txt { text-align: center; }
+      .cm-txt { text-align: center; flex: none; }
+      .cm-txt .cm-verified { margin-left: auto; margin-right: auto; }
       .cm-txt h3 { text-align: center; }
     }
     .cm-embed { position: relative; }
@@ -395,7 +399,7 @@
       security infrastructure.
       Based in Kaiserslautern, Germany.
     </p>
-    <figure class="hq">
+    <figure class="hq" id="hq" hidden>
       <blockquote id="hqText"></blockquote>
       <figcaption id="hqBy"></figcaption>
       <button type="button" id="hqNext">Next quote &rarr;</button>
@@ -424,39 +428,39 @@
   <div class="container">
     <h2 class="reveal">Certifications</h2>
     <div class="cards">
-      <div class="card palo reveal d1 cert" role="button" tabindex="0" data-badge="badges/pan-nsp.png" data-credly="https://www.credly.com/badges/c505c6f2-e102-431f-925e-a1e8f06035a9" data-title="Certified Network Security Professional"">
+      <div class="card palo reveal d1 cert" role="button" tabindex="0" data-badge="badges/pan-nsp.png" data-credly="https://www.credly.com/badges/c505c6f2-e102-431f-925e-a1e8f06035a9" data-title="Palo Alto Networks Certified Network Security Professional">
         <svg class="cert-ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="1.5"/><path d="M3 10h18M3 14.5h18M9 5v5M15 10v9M9 14.5v4.5"/></svg><h3>Palo Alto Networks Certified Network Security Professional</h3>
         <div class="meta">Issued Nov 2026</div>
       </div>
-      <div class="card palo reveal d2 cert" role="button" tabindex="0" data-badge="badges/pan-ngfw.png" data-credly="https://www.credly.com/badges/36c4163b-4f2a-4ef6-9071-1ad6c777629f" data-title="Next-Generation Firewall Engineer"">
+      <div class="card palo reveal d2 cert" role="button" tabindex="0" data-badge="badges/pan-ngfw.png" data-credly="https://www.credly.com/badges/36c4163b-4f2a-4ef6-9071-1ad6c777629f" data-title="Palo Alto Networks Certified Next-Generation Firewall Engineer">
         <svg class="cert-ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="1.5"/><path d="M3 10h18M3 14.5h18M9 5v5M15 10v9M9 14.5v4.5"/></svg><h3>Palo Alto Networks Certified Next-Generation Firewall Engineer</h3>
         <div class="meta">Issued Nov 2026</div>
       </div>
-      <div class="card palo reveal d3 cert" role="button" tabindex="0" data-badge="badges/pan-cyber.png" data-credly="https://www.credly.com/badges/a07fb306-087e-4812-b2fc-479df2ba98b6" data-title="Certified Cybersecurity Practitioner"">
+      <div class="card palo reveal d3 cert" role="button" tabindex="0" data-badge="badges/pan-cyber.png" data-credly="https://www.credly.com/badges/a07fb306-087e-4812-b2fc-479df2ba98b6" data-title="Palo Alto Networks Certified Cybersecurity Practitioner">
         <svg class="cert-ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="1.5"/><path d="M3 10h18M3 14.5h18M9 5v5M15 10v9M9 14.5v4.5"/></svg><h3>Palo Alto Networks Certified Cybersecurity Practitioner</h3>
         <div class="meta">Issued Nov 2026</div>
       </div>
-      <div class="card palo reveal d1 cert" role="button" tabindex="0" data-badge="badges/pan-pcnse.png" data-credly="https://www.credly.com/badges/861360c6-f94e-44aa-a3d6-93fdef03c94c" data-title="(PCNSE)"">
+      <div class="card palo reveal d1 cert" role="button" tabindex="0" data-badge="badges/pan-pcnse.png" data-credly="https://www.credly.com/badges/861360c6-f94e-44aa-a3d6-93fdef03c94c" data-title="Palo Alto Networks Certified Network Security Engineer (PCNSE)">
         <svg class="cert-ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="1.5"/><path d="M3 10h18M3 14.5h18M9 5v5M15 10v9M9 14.5v4.5"/></svg><h3>Palo Alto Networks Certified Network Security Engineer (PCNSE)</h3>
         <div class="meta">Issued Nov 2024 · Expired Nov 2026</div>
       </div>
-      <div class="card cisco reveal d1 cert" role="button" tabindex="0" data-badge="badges/cisco-ccna.png" data-credly="https://www.credly.com/badges/cbf3b145-92eb-4d06-844c-0143d547cbf4" data-title="Cisco Certified Network Associate"">
+      <div class="card cisco reveal d1 cert" role="button" tabindex="0" data-badge="badges/cisco-ccna.png" data-credly="https://www.credly.com/badges/cbf3b145-92eb-4d06-844c-0143d547cbf4" data-title="Cisco Certified Network Associate (CCNA)">
         <svg class="cert-ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="12" width="18" height="7" rx="2"/><path d="M7 12V8.5M17 12V8.5M5 8.5h4M15 8.5h4M7 15.5h.01M11 15.5h6"/></svg><h3>Cisco Certified Network Associate (CCNA)</h3>
         <div class="meta">Issued Jun 2019 · Expires Apr 2028</div>
       </div>
-      <div class="card comptia reveal d2 cert" role="button" tabindex="0" data-badge="badges/comptia-secplus.png" data-credly="https://www.credly.com/badges/2c54474b-e17f-49fe-bcb4-312aed1af1be" data-title="CompTIA Security+"">
+      <div class="card comptia reveal d2 cert" role="button" tabindex="0" data-badge="badges/comptia-secplus.png" data-credly="https://www.credly.com/badges/2c54474b-e17f-49fe-bcb4-312aed1af1be" data-title="CompTIA Security+">
         <svg class="cert-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7 3v5c0 4.5-3 8-7 10-4-2-7-5.5-7-10V6z"/></svg><h3>CompTIA Security+</h3>
         <div class="meta">Issued Jul 2026</div>
       </div>
-      <div class="card aws reveal d3 cert" role="button" tabindex="0" data-badge="badges/aws-ccp.png" data-credly="https://www.credly.com/badges/6758595d-105b-4b3b-9e0d-cc554ae21a98" data-title="AWS Certified Cloud Practitioner"">
+      <div class="card aws reveal d3 cert" role="button" tabindex="0" data-badge="badges/aws-ccp.png" data-credly="https://www.credly.com/badges/6758595d-105b-4b3b-9e0d-cc554ae21a98" data-title="AWS Certified Cloud Practitioner">
         <svg class="cert-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 18h10a4 4 0 0 0 .5-8 6 6 0 0 0-11.5 1.5A3.5 3.5 0 0 0 7 18z"/></svg><h3>AWS Certified Cloud Practitioner</h3>
         <div class="meta">Issued Mar 2024</div>
       </div>
-      <div class="card palo expired reveal d1 cert" role="button" tabindex="0" data-badge="badges/pan-nsa.png" data-credly="https://www.credly.com/badges/121e689c-5a1f-4909-9658-83aae60c952d" data-title="Network Security Administrator"">
+      <div class="card palo expired reveal d1 cert" role="button" tabindex="0" data-badge="badges/pan-nsa.png" data-credly="https://www.credly.com/badges/121e689c-5a1f-4909-9658-83aae60c952d" data-title="Palo Alto Networks Certified Network Security Administrator">
         <svg class="cert-ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="1.5"/><path d="M3 10h18M3 14.5h18M9 5v5M15 10v9M9 14.5v4.5"/></svg><h3>Palo Alto Networks Certified Network Security Administrator</h3>
         <div class="meta">Issued Jun 2020 · Expired Jun 2022</div>
       </div>
-      <div class="card checkpoint expired reveal d3 cert" role="button" tabindex="0" data-badge="badges/checkpoint-ccsa.png" data-credly="https://www.credly.com/badges/4891eee7-36c5-4b67-b9a5-b22f76708ff0" data-title="Check Point Certified Security Administrator"">
+      <div class="card checkpoint expired reveal d3 cert" role="button" tabindex="0" data-badge="badges/checkpoint-ccsa.png" data-credly="https://www.credly.com/badges/4891eee7-36c5-4b67-b9a5-b22f76708ff0" data-title="Check Point Certified Security Administrator (CCSA R81)">
         <svg class="cert-ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><h3>Check Point Certified Security Administrator (CCSA R81)</h3>
         <div class="meta">Issued Jul 2023 · Expired Jul 2025</div>
       </div>
@@ -650,7 +654,88 @@
   </div>
 </section>
 
-', fx: 0.42, fy: 0.22, title: 'SASE cloud', can: 'Web security, CASB, ZTNA', vendors: 'Palo Alto Networks Prisma Access · Zscaler · Cisco' },
+<section class="tab-panel" id="contact">
+  <div class="container contact">
+    <h2 class="reveal">Contact</h2>
+    <p class="reveal d1">Open to discussing network security projects and consulting engagements.</p>
+    <div class="links reveal d2">
+      <a class="btn" href="https://www.linkedin.com/in/fadi-sakkal/" target="_blank" rel="noopener">Connect on LinkedIn</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="container">
+    &copy; 2026 Fadi Sakkal
+  </div>
+</footer>
+
+<script>
+  // Typed headline: cycles through short role phrases.
+  (function () {
+    var el = document.getElementById('typed');
+    if (!el) return;
+    var phrases = [
+      'Security Engineer',
+      'Palo Alto Networks specialist',
+      'Firewall design and operations',
+      'Secure networks, end to end'
+    ];
+    if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    var p = 0, i = 0, deleting = false;
+    function tick() {
+      var word = phrases[p];
+      if (!deleting) {
+        i++;
+        el.textContent = word.slice(0, i);
+        if (i === word.length) { deleting = true; return setTimeout(tick, 2000); }
+        return setTimeout(tick, 55);
+      }
+      i--;
+      el.textContent = word.slice(0, i);
+      if (i === 0) { deleting = false; p = (p + 1) % phrases.length; return setTimeout(tick, 350); }
+      setTimeout(tick, 28);
+    }
+    // Start from empty so the first phrase types in
+    el.textContent = '';
+    setTimeout(tick, 400);
+  })();
+</script>
+
+<script>
+  // Reveal elements and section headings as they scroll into view
+  (function () {
+    var els = document.querySelectorAll('.reveal, section');
+    if (!('IntersectionObserver' in window)) {
+      els.forEach(function (el) { el.classList.add('in'); });
+      return;
+    }
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (e.isIntersecting) {
+          e.target.classList.add('in');
+          io.unobserve(e.target);
+        }
+      });
+    }, { threshold: 0.15 });
+    els.forEach(function (el) { io.observe(el); });
+  })();
+</script>
+
+
+<script>
+  // Network background: drifting nodes, links, light pulses.
+  // A few hub points show a small quiet label when hovered.
+  (function () {
+    if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    var c = document.getElementById('net');
+    var tip = document.getElementById('hub-tip');
+    if (!c || !c.getContext) return;
+    var ctx = c.getContext('2d');
+
+    var HUBS = [
+      { key: 'users', fx: 0.14, fy: 0.42, title: 'Users and branches', can: 'Zero trust access, SD-WAN', vendors: 'Palo Alto Networks · Zscaler · Cisco' },
+      { key: 'sase', fx: 0.42, fy: 0.22, title: 'SASE cloud', can: 'Web security, CASB, ZTNA', vendors: 'Palo Alto Networks Prisma Access · Zscaler · Cisco' },
       { key: 'ngfw', fx: 0.42, fy: 0.74, title: 'Security perimeter', can: 'Firewall policy, threat prevention', vendors: 'Palo Alto Networks · Fortinet · Check Point' },
       { key: 'cloud', fx: 0.84, fy: 0.22, title: 'Internet and SaaS', can: 'Web gateway, SaaS control, DLP', vendors: 'Palo Alto Networks · Zscaler · Cisco Umbrella' },
       { key: 'dc', fx: 0.84, fy: 0.74, title: 'Data center', can: 'Segmentation, firewall management', vendors: 'Palo Alto Networks VM-Series · Fortinet · Cisco' },
@@ -840,7 +925,7 @@
       });
       if (id === 'beyond') { showSub(sub || 'overview'); }
       var hash = (sub && sub !== 'overview') ? sub : id;
-      if (location.hash !== '#' + hash) {
+      if (location.hash !== '#' + hash && (location.hash || scroll || sub)) {
         try { history.replaceState(null, '', '#' + hash); } catch (e) { /* sandboxed preview: keep the tab, skip the URL update */ }
       }
       if (scroll) {
@@ -858,7 +943,11 @@
     show(location.hash.slice(1), false);
 
     // Header quote: shows the quotes from the Quotes section, one at a time.
-    var qs = Array.prototype.slice.call(document.querySelectorAll('#qtList .qt'));
+    var qs = Array.prototype.slice.call(document.querySelectorAll('#qtList .qt')).filter(function (q) {
+      return !/^Add a /.test(q.querySelector('.qt-body').textContent);
+    });
+    document.getElementById('hq').hidden = !qs.length;
+    document.getElementById('hqNext').hidden = qs.length < 2;
     var qi = 0;
     var hqText = document.getElementById('hqText');
     var hqBy = document.getElementById('hqBy');
@@ -893,7 +982,7 @@
       <div class="cm-txt">
         <p class="cm-issuer" id="cmIssuer"></p>
         <h3 id="cmTitle"></h3>
-        <p class="cm-verified">Verified credential</p>
+        <p class="cm-verified" id="cmStatus">Verified credential</p>
         <a id="cmLink" class="cm-link" target="_blank" rel="noopener" href="https://www.credly.com/users/fadi-sakkal11">View on Credly &nearr;</a>
       </div>
     </div>
@@ -921,6 +1010,8 @@
       var badge = card.getAttribute('data-badge') || '';
       document.getElementById('cmIssuer').textContent = issuers[badge.split('/').pop().split('-')[0]] || '';
       showOnly(url.split('/').pop());
+      var expired = /Expired/.test((card.querySelector('.meta') || {}).textContent || '');
+      document.getElementById('cmStatus').textContent = expired ? 'Earned credential, now expired' : 'Verified credential';
       modal.hidden = false;
       closeBtn.focus();
     }
