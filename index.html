@@ -432,7 +432,7 @@
       .subtabs button { padding: .42rem .8rem; }
     }
 
-    @media (max-width: 374px) { .tabs .lg { display: none; } .tabs .sm { display: inline; } }
+    @media (max-width: 389px) { .tabs .lg { display: none; } .tabs .sm { display: inline; } }
 
     /* Contact */
     .contact p { color: var(--muted); }
@@ -1646,7 +1646,11 @@
       if (!ownVisits && location.hash !== '#' + hash && (location.hash || scroll || sub)) {
         try { history.replaceState(null, '', '#' + hash); } catch (e) { /* sandboxed preview: keep the tab, skip the URL update */ }
       }
-      if (toSkills) { setTimeout(function () { document.getElementById('skills').scrollIntoView({ behavior: 'instant' }); }, 120); }
+      if (toSkills) {
+        // Twice: the browser's own smooth jump to the link target can still be running the first time.
+        var toBlock = function () { [150, 700].forEach(function (ms) { setTimeout(function () { document.getElementById('skills').scrollIntoView({ behavior: 'instant' }); }, ms); }); };
+        if (document.readyState === 'complete') { toBlock(); } else { window.addEventListener('load', toBlock); }
+      }
       if (scroll) {
         var bar = document.querySelector('.tabs');
         if (window.scrollY > bar.offsetTop) window.scrollTo({ top: bar.offsetTop, behavior: 'smooth' });
