@@ -231,10 +231,14 @@
     .cm-badge { min-height: 300px; display: flex; align-items: center; justify-content: center; position: relative; }
     .cm-badge::before { content: ""; position: absolute; width: 360px; height: 360px; border-radius: 50%; background: radial-gradient(circle, rgba(34,211,238,.22) 0%, rgba(184,134,43,.10) 45%, transparent 70%); pointer-events: none; }
     .cm-embed { position: relative; }
-    .cm-embed iframe { border-radius: 16px; box-shadow: 0 18px 44px rgba(0,0,0,.5); }
+    .cm-embed:not([hidden]) { display: flex; justify-content: center; padding: 22px 18px; border-radius: 22px; background: radial-gradient(circle at 50% 30%, #ffffff 0%, #e8eef7 55%, #cfd9e8 100%); box-shadow: inset 0 0 0 1px rgba(255,255,255,.7), 0 0 0 6px rgba(34,211,238,.10), 0 22px 50px rgba(0,0,0,.5); }
+    .cm-embed:not([hidden]) iframe { background: transparent; }
+    .cm-embed iframe { border-radius: 16px; }
     .cm-img { min-height: 160px; display: flex; flex-direction: column; align-items: center; justify-content: center; }
     .cm-img img { max-width: 240px; width: 100%; height: auto; }
     .cm-missing { color: var(--muted); font-size: .9rem; margin: .5rem 0; }
+    .cm-verified { display: inline-flex; align-items: center; gap: 8px; margin: 1rem 0 0; color: #9fe9f7; font-size: .78rem; letter-spacing: .12em; text-transform: uppercase; font-weight: 600; }
+    .cm-verified::before { content: "\2713"; display: inline-grid; place-items: center; width: 18px; height: 18px; border-radius: 50%; background: linear-gradient(135deg, #f5d27a, #b8862b); color: #1a1205; font-size: .7rem; font-weight: 800; letter-spacing: 0; }
     .cm-link { display: inline-block; margin-top: 1.1rem; color: #0b1017; background: var(--accent-2); text-decoration: none; font-weight: 700; font-size: .95rem; padding: .6rem 1.2rem; border-radius: 999px; box-shadow: 0 8px 22px rgba(34,211,238,.25); transition: transform .2s ease, box-shadow .2s ease; }
     .cm-link:hover { transform: translateY(-1px); box-shadow: 0 12px 28px rgba(34,211,238,.35); }
     .cm-x { position: absolute; top: 6px; right: 10px; background: none; border: 0; color: var(--text); font-size: 1.7rem; line-height: 1; cursor: pointer; padding: 4px 8px; }
@@ -869,6 +873,7 @@
 <div class="cm-embed" data-id="4891eee7-36c5-4b67-b9a5-b22f76708ff0" hidden><div data-iframe-width="250" data-iframe-height="450" data-share-badge-id="4891eee7-36c5-4b67-b9a5-b22f76708ff0" data-share-badge-host="https://www.credly.com"></div></div>
 </div>
     <script type="text/javascript" async src="//cdn.credly.com/assets/utilities/embed.js"></script>
+    <p class="cm-verified">Verified credential</p>
     <a id="cmLink" class="cm-link" target="_blank" rel="noopener" href="https://www.credly.com/users/fadi-sakkal11">View on Credly &nearr;</a>
   </div>
 </div>
