@@ -209,6 +209,20 @@
 
     /* Beyond work */
     .bw-head { display: flex; align-items: center; gap: .9rem; }
+    .subtabs { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 30px; }
+    .subtabs button { font: inherit; font-size: .86rem; padding: .5rem 1rem; border-radius: 999px; border: 1px solid rgba(34,211,238,.28); background: transparent; color: var(--muted); cursor: pointer; }
+    .subtabs button:hover { color: var(--text); }
+    .subtabs button.active { background: var(--accent-2); color: #06202a; border-color: transparent; font-weight: 700; }
+    .sub-panel[hidden] { display: none; }
+    .hq { margin: 26px auto 0; max-width: 620px; text-align: center; }
+    .hq blockquote { margin: 0; font-style: italic; font-size: 1.02rem; line-height: 1.6; color: var(--text); }
+    .hq figcaption { color: var(--accent-2); font-size: .82rem; margin-top: 6px; letter-spacing: .04em; }
+    .hq button { margin-top: 8px; background: none; border: 0; color: var(--accent-2); cursor: pointer; font: inherit; font-size: .82rem; text-decoration: underline; padding: 0; }
+    .qt-list, .mu-list { list-style: none; padding: 0; margin: 0; display: grid; gap: 14px; }
+    .qt, .mu { background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 18px 20px; }
+    .qt-body { margin: 0 0 6px; font-style: italic; line-height: 1.6; }
+    .qt-by, .mu-meta { margin: 0; color: var(--muted); font-size: .9rem; }
+    .mu-title { font-weight: 600; margin-bottom: 4px; }
     .club-logo { height: 48px; width: auto; }
     .ph-intro{color:var(--muted);margin:0 0 18px;font-size:.98rem}
     .ph-intro strong{color:var(--text);font-weight:600}
@@ -381,6 +395,11 @@
       security infrastructure.
       Based in Kaiserslautern, Germany.
     </p>
+    <figure class="hq">
+      <blockquote id="hqText"></blockquote>
+      <figcaption id="hqBy"></figcaption>
+      <button type="button" id="hqNext">Next quote &rarr;</button>
+    </figure>
     <div class="links">
       <a class="btn" href="https://www.linkedin.com/in/fadi-sakkal/" target="_blank" rel="noopener">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.03-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.34V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg>
@@ -397,8 +416,6 @@
     <button type="button" data-tab="education">Education</button>
     <button type="button" data-tab="skills">Skills</button>
     <button type="button" data-tab="beyond">Beyond Work</button>
-    <button type="button" data-tab="photography">Photography</button>
-    <button type="button" data-tab="books">Books</button>
     <button type="button" data-tab="contact">Contact</button>
   </div>
 </nav>
@@ -521,6 +538,14 @@
 <section class="tab-panel" id="beyond">
   <div class="container">
     <h2 class="reveal">Beyond Work</h2>
+    <nav class="subtabs" aria-label="Beyond Work sections">
+      <button type="button" data-sub="overview">Overview</button>
+      <button type="button" data-sub="photography">Photography</button>
+      <button type="button" data-sub="books">Books</button>
+      <button type="button" data-sub="music">Music</button>
+      <button type="button" data-sub="quotes">Quotes</button>
+    </nav>
+    <div class="sub-panel" id="overview">
     <div class="cards">
       <div class="card reveal d1">
         <div class="bw-head">
@@ -534,7 +559,7 @@
           <svg class="chess-icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="#22d3ee" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h4l2-3h6l2 3h4v11H3z"/><circle cx="12" cy="13" r="3.5"/></svg>
           <h3>Photography</h3>
         </div>
-        <div class="meta" style="color: var(--muted); margin-top: .6rem;">Amateur photographer with a Nikon Z fc.</div>
+        <div class="meta" style="color: var(--muted); margin-top: .6rem;">Amateur photographer with a Nikon Z fc. <a href="#photography" style="color: var(--accent-2);">See my photos</a></div>
       </div>
       <div class="card reveal d1">
         <div class="bw-head">
@@ -551,11 +576,22 @@
         <div class="meta" style="color: var(--muted); margin-top: .6rem;">Playing chess as a hobby.</div>
       </div>
     </div>
-  </div>
-</section>
-
-<section class="tab-panel" id="photography">
-  <div class="container">
+      <div class="card reveal d2">
+        <div class="bw-head">
+          <svg class="chess-icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="#22d3ee" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V6l10-2v12"/><circle cx="6" cy="18" r="3"/><circle cx="16" cy="16" r="3"/></svg>
+          <h3>Music</h3>
+        </div>
+        <div class="meta" style="color: var(--muted); margin-top: .6rem;">Music I keep coming back to. <a href="#music" style="color: var(--accent-2);">See my music</a></div>
+      </div>
+      <div class="card reveal d3">
+        <div class="bw-head">
+          <svg class="chess-icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="#22d3ee" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 17V11a4 4 0 0 1 4-4M13 17V11a4 4 0 0 1 4-4"/></svg>
+          <h3>Quotes</h3>
+        </div>
+        <div class="meta" style="color: var(--muted); margin-top: .6rem;">Words I live by. <a href="#quotes" style="color: var(--accent-2);">See my quotes</a></div>
+      </div>
+    </div>
+    <div class="sub-panel" id="photography" hidden>
     <h2 class="reveal">Photography</h2>
     <p class="ph-intro reveal">Shot with my <strong>Nikon Z fc</strong>.</p>
     <figure class="photo">
@@ -572,11 +608,8 @@
         <p class="ph-desc"><em>Add a short description of this photo.</em> <span class="ph-loc">Varna &ndash; Bulgaria <svg class="flag" viewBox="0 0 3 2" role="img" aria-label="Bulgarian flag" preserveAspectRatio="none"><rect width="3" height="0.667" fill="#FFFFFF"/><rect y="0.667" width="3" height="0.667" fill="#00966E"/><rect y="1.333" width="3" height="0.667" fill="#D62612"/></svg></span></p>
       </figcaption>
     </figure>
-  </div>
-</section>
-
-<section class="tab-panel" id="books">
-  <div class="container">
+    </div>
+    <div class="sub-panel" id="books" hidden>
     <h2 class="reveal">Books</h2>
     <p class="ph-intro reveal">What I am reading now, and what I have finished.</p>
 
@@ -596,91 +629,28 @@
       <li class="reveal"><div><div class="bk-title">Book title</div><div class="bk-meta">Author &middot; 2026</div></div><span class="stars" aria-label="Rated 4 of 5">&#9733;&#9733;&#9733;&#9733;&#9734;</span></li>
       <li class="reveal"><div><div class="bk-title">Book title</div><div class="bk-meta">Author &middot; 2026</div></div><span class="stars" aria-label="Rated 5 of 5">&#9733;&#9733;&#9733;&#9733;&#9733;</span></li>
     </ul>
-  </div>
-</section>
-
-<section class="tab-panel" id="contact">
-  <div class="container contact">
-    <h2 class="reveal">Contact</h2>
-    <p class="reveal d1">Open to discussing network security projects and consulting engagements.</p>
-    <div class="links reveal d2">
-      <a class="btn" href="https://www.linkedin.com/in/fadi-sakkal/" target="_blank" rel="noopener">Connect on LinkedIn</a>
+    </div>
+    <div class="sub-panel" id="music" hidden>
+      <h2 class="reveal">Music</h2>
+      <p class="ph-intro reveal">Music I keep coming back to.</p>
+      <ul class="mu-list">
+        <li class="mu reveal"><div class="mu-title">Song title</div><div class="mu-meta">Artist &middot; Add a line on why it matters to you</div></li>
+        <li class="mu reveal"><div class="mu-title">Song title</div><div class="mu-meta">Artist &middot; Add a line on why it matters to you</div></li>
+        <li class="mu reveal"><div class="mu-title">Song title</div><div class="mu-meta">Artist &middot; Add a line on why it matters to you</div></li>
+      </ul>
+    </div>
+    <div class="sub-panel" id="quotes" hidden>
+      <h2 class="reveal">Quotes</h2>
+      <p class="ph-intro reveal">Words I live by.</p>
+      <ul class="qt-list" id="qtList">
+        <li class="qt reveal"><p class="qt-body">Add a quote you live by.</p><p class="qt-by">Author</p></li>
+        <li class="qt reveal"><p class="qt-body">Add a second quote.</p><p class="qt-by">Author</p></li>
+      </ul>
     </div>
   </div>
 </section>
 
-<footer>
-  <div class="container">
-    &copy; 2026 Fadi Sakkal
-  </div>
-</footer>
-
-<script>
-  // Typed headline: cycles through short role phrases.
-  (function () {
-    var el = document.getElementById('typed');
-    if (!el) return;
-    var phrases = [
-      'Security Engineer',
-      'Palo Alto Networks specialist',
-      'Firewall design and operations',
-      'Secure networks, end to end'
-    ];
-    if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    var p = 0, i = 0, deleting = false;
-    function tick() {
-      var word = phrases[p];
-      if (!deleting) {
-        i++;
-        el.textContent = word.slice(0, i);
-        if (i === word.length) { deleting = true; return setTimeout(tick, 2000); }
-        return setTimeout(tick, 55);
-      }
-      i--;
-      el.textContent = word.slice(0, i);
-      if (i === 0) { deleting = false; p = (p + 1) % phrases.length; return setTimeout(tick, 350); }
-      setTimeout(tick, 28);
-    }
-    // Start from empty so the first phrase types in
-    el.textContent = '';
-    setTimeout(tick, 400);
-  })();
-</script>
-
-<script>
-  // Reveal elements and section headings as they scroll into view
-  (function () {
-    var els = document.querySelectorAll('.reveal, section');
-    if (!('IntersectionObserver' in window)) {
-      els.forEach(function (el) { el.classList.add('in'); });
-      return;
-    }
-    var io = new IntersectionObserver(function (entries) {
-      entries.forEach(function (e) {
-        if (e.isIntersecting) {
-          e.target.classList.add('in');
-          io.unobserve(e.target);
-        }
-      });
-    }, { threshold: 0.15 });
-    els.forEach(function (el) { io.observe(el); });
-  })();
-</script>
-
-
-<script>
-  // Network background: drifting nodes, links, light pulses.
-  // A few hub points show a small quiet label when hovered.
-  (function () {
-    if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    var c = document.getElementById('net');
-    var tip = document.getElementById('hub-tip');
-    if (!c || !c.getContext) return;
-    var ctx = c.getContext('2d');
-
-    var HUBS = [
-      { key: 'users', fx: 0.14, fy: 0.42, title: 'Users and branches', can: 'Zero trust access, SD-WAN', vendors: 'Palo Alto Networks · Zscaler · Cisco' },
-      { key: 'sase', fx: 0.42, fy: 0.22, title: 'SASE cloud', can: 'Web security, CASB, ZTNA', vendors: 'Palo Alto Networks Prisma Access · Zscaler · Cisco' },
+', fx: 0.42, fy: 0.22, title: 'SASE cloud', can: 'Web security, CASB, ZTNA', vendors: 'Palo Alto Networks Prisma Access · Zscaler · Cisco' },
       { key: 'ngfw', fx: 0.42, fy: 0.74, title: 'Security perimeter', can: 'Firewall policy, threat prevention', vendors: 'Palo Alto Networks · Fortinet · Check Point' },
       { key: 'cloud', fx: 0.84, fy: 0.22, title: 'Internet and SaaS', can: 'Web gateway, SaaS control, DLP', vendors: 'Palo Alto Networks · Zscaler · Cisco Umbrella' },
       { key: 'dc', fx: 0.84, fy: 0.74, title: 'Data center', can: 'Segmentation, firewall management', vendors: 'Palo Alto Networks VM-Series · Fortinet · Cisco' },
@@ -842,31 +812,66 @@
   })();
 </script>
 <script>
-  // Tabs: show one section at a time; the URL hash keeps the current tab.
+  // Tabs: top-level sections; Beyond Work holds sub-sections. The URL hash keeps the current place.
   (function () {
-    var buttons = Array.prototype.slice.call(document.querySelectorAll('.tabs [data-tab]'));
+    var topButtons = Array.prototype.slice.call(document.querySelectorAll('.tabs [data-tab]'));
+    var subButtons = Array.prototype.slice.call(document.querySelectorAll('.subtabs [data-sub]'));
     var panels = Array.prototype.slice.call(document.querySelectorAll('.tab-panel'));
+    var subPanels = Array.prototype.slice.call(document.querySelectorAll('.sub-panel'));
+    var subIds = subPanels.map(function (p) { return p.id; });
+    function showSub(sub) {
+      subPanels.forEach(function (p) { p.hidden = p.id !== sub; });
+      subButtons.forEach(function (b) {
+        var on = b.getAttribute('data-sub') === sub;
+        b.classList.toggle('active', on);
+        b.setAttribute('aria-selected', on ? 'true' : 'false');
+      });
+    }
     function show(id, scroll) {
-      if (!document.getElementById(id) || !document.getElementById(id).classList.contains('tab-panel')) id = 'certifications';
+      var sub = null;
+      if (subIds.indexOf(id) >= 0) { sub = id; id = 'beyond'; }
+      var el = document.getElementById(id);
+      if (!el || !el.classList.contains('tab-panel')) { id = 'certifications'; }
       panels.forEach(function (p) { p.hidden = p.id !== id; });
-      buttons.forEach(function (b) {
+      topButtons.forEach(function (b) {
         var on = b.getAttribute('data-tab') === id;
         b.classList.toggle('active', on);
         b.setAttribute('aria-selected', on ? 'true' : 'false');
       });
-      if (location.hash !== '#' + id) {
-        try { history.replaceState(null, '', '#' + id); } catch (e) { /* sandboxed preview: keep the tab, skip the URL update */ }
+      if (id === 'beyond') { showSub(sub || 'overview'); }
+      var hash = (sub && sub !== 'overview') ? sub : id;
+      if (location.hash !== '#' + hash) {
+        try { history.replaceState(null, '', '#' + hash); } catch (e) { /* sandboxed preview: keep the tab, skip the URL update */ }
       }
       if (scroll) {
         var bar = document.querySelector('.tabs');
         if (window.scrollY > bar.offsetTop) window.scrollTo({ top: bar.offsetTop, behavior: 'smooth' });
       }
     }
-    buttons.forEach(function (b) {
+    topButtons.forEach(function (b) {
       b.addEventListener('click', function () { show(b.getAttribute('data-tab'), true); });
+    });
+    subButtons.forEach(function (b) {
+      b.addEventListener('click', function () { show(b.getAttribute('data-sub'), false); });
     });
     window.addEventListener('hashchange', function () { show(location.hash.slice(1), false); });
     show(location.hash.slice(1), false);
+
+    // Header quote: shows the quotes from the Quotes section, one at a time.
+    var qs = Array.prototype.slice.call(document.querySelectorAll('#qtList .qt'));
+    var qi = 0;
+    var hqText = document.getElementById('hqText');
+    var hqBy = document.getElementById('hqBy');
+    function showQuote() {
+      if (!qs.length) { return; }
+      hqText.textContent = qs[qi].querySelector('.qt-body').textContent;
+      hqBy.textContent = qs[qi].querySelector('.qt-by').textContent;
+    }
+    document.getElementById('hqNext').addEventListener('click', function () {
+      qi = (qi + 1) % qs.length;
+      showQuote();
+    });
+    showQuote();
   })();
 </script>
 <div id="certModal" class="cm" hidden role="dialog" aria-modal="true" aria-labelledby="cmTitle">
