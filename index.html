@@ -226,13 +226,17 @@
     .cert-ico { width: 26px; height: 26px; display: block; margin-bottom: .6rem; fill: none; stroke: var(--accent-2); stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
     .cm { position: fixed; inset: 0; background: rgba(5,8,14,.72); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); display: flex; align-items: center; justify-content: center; z-index: 50; padding: 20px; }
     .cm[hidden] { display: none !important; }
-    .cm-box { background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 1.6rem 1.4rem 1.2rem; max-width: 420px; width: 100%; text-align: center; position: relative; box-shadow: 0 20px 50px rgba(0,0,0,.45); }
-    .cm-box h3 { margin: 0 2rem 1rem; font-size: 1.02rem; color: var(--text); }
-    .cm-badge { min-height: 280px; display: flex; align-items: center; justify-content: center; }
+    .cm-box { background: linear-gradient(170deg, #17202e 0%, #0e141e 100%); border: 1px solid rgba(34,211,238,.22); border-radius: 22px; padding: 1.6rem 1.4rem 1.3rem; max-width: 470px; max-height: 92vh; overflow: auto; width: 100%; text-align: center; position: relative; box-shadow: 0 20px 50px rgba(0,0,0,.45); }
+    .cm-box h3 { margin: 0 2rem 1.1rem; font-size: 1.12rem; line-height: 1.35; color: var(--text); letter-spacing: .01em; }
+    .cm-badge { min-height: 300px; display: flex; align-items: center; justify-content: center; position: relative; }
+    .cm-badge::before { content: ""; position: absolute; width: 360px; height: 360px; border-radius: 50%; background: radial-gradient(circle, rgba(34,211,238,.22) 0%, rgba(184,134,43,.10) 45%, transparent 70%); pointer-events: none; }
+    .cm-embed { position: relative; }
+    .cm-embed iframe { border-radius: 16px; box-shadow: 0 18px 44px rgba(0,0,0,.5); }
     .cm-img { min-height: 160px; display: flex; flex-direction: column; align-items: center; justify-content: center; }
     .cm-img img { max-width: 240px; width: 100%; height: auto; }
     .cm-missing { color: var(--muted); font-size: .9rem; margin: .5rem 0; }
-    .cm-link { display: inline-block; margin-top: 1rem; color: var(--accent-2); text-decoration: none; font-weight: 600; }
+    .cm-link { display: inline-block; margin-top: 1.1rem; color: #0b1017; background: var(--accent-2); text-decoration: none; font-weight: 700; font-size: .95rem; padding: .6rem 1.2rem; border-radius: 999px; box-shadow: 0 8px 22px rgba(34,211,238,.25); transition: transform .2s ease, box-shadow .2s ease; }
+    .cm-link:hover { transform: translateY(-1px); box-shadow: 0 12px 28px rgba(34,211,238,.35); }
     .cm-x { position: absolute; top: 6px; right: 10px; background: none; border: 0; color: var(--text); font-size: 1.7rem; line-height: 1; cursor: pointer; padding: 4px 8px; }
     .chess-icon { width: 48px; height: 48px; flex: 0 0 48px; }
     .bk-h { margin: 28px 0 14px; font-size: 1.05rem; color: var(--accent-2); letter-spacing: .02em; }
@@ -854,15 +858,15 @@
     <button type="button" class="cm-x" aria-label="Close">&times;</button>
     <h3 id="cmTitle"></h3>
     <div class="cm-badge" id="cmBadge">
-<div class="cm-embed" data-id="c505c6f2-e102-431f-925e-a1e8f06035a9" hidden><div data-iframe-width="150" data-iframe-height="270" data-share-badge-id="c505c6f2-e102-431f-925e-a1e8f06035a9" data-share-badge-host="https://www.credly.com"></div></div>
-<div class="cm-embed" data-id="861360c6-f94e-44aa-a3d6-93fdef03c94c" hidden><div data-iframe-width="150" data-iframe-height="270" data-share-badge-id="861360c6-f94e-44aa-a3d6-93fdef03c94c" data-share-badge-host="https://www.credly.com"></div></div>
-<div class="cm-embed" data-id="36c4163b-4f2a-4ef6-9071-1ad6c777629f" hidden><div data-iframe-width="150" data-iframe-height="270" data-share-badge-id="36c4163b-4f2a-4ef6-9071-1ad6c777629f" data-share-badge-host="https://www.credly.com"></div></div>
-<div class="cm-embed" data-id="a07fb306-087e-4812-b2fc-479df2ba98b6" hidden><div data-iframe-width="150" data-iframe-height="270" data-share-badge-id="a07fb306-087e-4812-b2fc-479df2ba98b6" data-share-badge-host="https://www.credly.com"></div></div>
-<div class="cm-embed" data-id="121e689c-5a1f-4909-9658-83aae60c952d" hidden><div data-iframe-width="150" data-iframe-height="270" data-share-badge-id="121e689c-5a1f-4909-9658-83aae60c952d" data-share-badge-host="https://www.credly.com"></div></div>
-<div class="cm-embed" data-id="cbf3b145-92eb-4d06-844c-0143d547cbf4" hidden><div data-iframe-width="150" data-iframe-height="270" data-share-badge-id="cbf3b145-92eb-4d06-844c-0143d547cbf4" data-share-badge-host="https://www.credly.com"></div></div>
-<div class="cm-embed" data-id="2c54474b-e17f-49fe-bcb4-312aed1af1be" hidden><div data-iframe-width="150" data-iframe-height="270" data-share-badge-id="2c54474b-e17f-49fe-bcb4-312aed1af1be" data-share-badge-host="https://www.credly.com"></div></div>
-<div class="cm-embed" data-id="6758595d-105b-4b3b-9e0d-cc554ae21a98" hidden><div data-iframe-width="150" data-iframe-height="270" data-share-badge-id="6758595d-105b-4b3b-9e0d-cc554ae21a98" data-share-badge-host="https://www.credly.com"></div></div>
-<div class="cm-embed" data-id="4891eee7-36c5-4b67-b9a5-b22f76708ff0" hidden><div data-iframe-width="150" data-iframe-height="270" data-share-badge-id="4891eee7-36c5-4b67-b9a5-b22f76708ff0" data-share-badge-host="https://www.credly.com"></div></div>
+<div class="cm-embed" data-id="c505c6f2-e102-431f-925e-a1e8f06035a9" hidden><div data-iframe-width="250" data-iframe-height="450" data-share-badge-id="c505c6f2-e102-431f-925e-a1e8f06035a9" data-share-badge-host="https://www.credly.com"></div></div>
+<div class="cm-embed" data-id="861360c6-f94e-44aa-a3d6-93fdef03c94c" hidden><div data-iframe-width="250" data-iframe-height="450" data-share-badge-id="861360c6-f94e-44aa-a3d6-93fdef03c94c" data-share-badge-host="https://www.credly.com"></div></div>
+<div class="cm-embed" data-id="36c4163b-4f2a-4ef6-9071-1ad6c777629f" hidden><div data-iframe-width="250" data-iframe-height="450" data-share-badge-id="36c4163b-4f2a-4ef6-9071-1ad6c777629f" data-share-badge-host="https://www.credly.com"></div></div>
+<div class="cm-embed" data-id="a07fb306-087e-4812-b2fc-479df2ba98b6" hidden><div data-iframe-width="250" data-iframe-height="450" data-share-badge-id="a07fb306-087e-4812-b2fc-479df2ba98b6" data-share-badge-host="https://www.credly.com"></div></div>
+<div class="cm-embed" data-id="121e689c-5a1f-4909-9658-83aae60c952d" hidden><div data-iframe-width="250" data-iframe-height="450" data-share-badge-id="121e689c-5a1f-4909-9658-83aae60c952d" data-share-badge-host="https://www.credly.com"></div></div>
+<div class="cm-embed" data-id="cbf3b145-92eb-4d06-844c-0143d547cbf4" hidden><div data-iframe-width="250" data-iframe-height="450" data-share-badge-id="cbf3b145-92eb-4d06-844c-0143d547cbf4" data-share-badge-host="https://www.credly.com"></div></div>
+<div class="cm-embed" data-id="2c54474b-e17f-49fe-bcb4-312aed1af1be" hidden><div data-iframe-width="250" data-iframe-height="450" data-share-badge-id="2c54474b-e17f-49fe-bcb4-312aed1af1be" data-share-badge-host="https://www.credly.com"></div></div>
+<div class="cm-embed" data-id="6758595d-105b-4b3b-9e0d-cc554ae21a98" hidden><div data-iframe-width="250" data-iframe-height="450" data-share-badge-id="6758595d-105b-4b3b-9e0d-cc554ae21a98" data-share-badge-host="https://www.credly.com"></div></div>
+<div class="cm-embed" data-id="4891eee7-36c5-4b67-b9a5-b22f76708ff0" hidden><div data-iframe-width="250" data-iframe-height="450" data-share-badge-id="4891eee7-36c5-4b67-b9a5-b22f76708ff0" data-share-badge-host="https://www.credly.com"></div></div>
 </div>
     <script type="text/javascript" async src="//cdn.credly.com/assets/utilities/embed.js"></script>
     <a id="cmLink" class="cm-link" target="_blank" rel="noopener" href="https://www.credly.com/users/fadi-sakkal11">View on Credly &nearr;</a>
