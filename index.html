@@ -972,7 +972,16 @@
         b.setAttribute('aria-selected', on ? 'true' : 'false');
       });
     }
+    // Anonymous visit statistics: note which section was opened (GoatCounter, no cookies).
+    var lastPlace = null;
+    function track(place) {
+      if (lastPlace !== null && place !== lastPlace && window.goatcounter && window.goatcounter.count) {
+        window.goatcounter.count({ path: 'section-' + place, title: 'Section: ' + place, event: true });
+      }
+      lastPlace = place;
+    }
     function show(id, scroll) {
+      var ownVisits = location.hash === '#toggle-goatcounter';
       var sub = null;
       if (subIds.indexOf(id) >= 0 && document.querySelector('.subtabs [data-sub="' + id + '"]').hidden) { id = 'beyond'; }
       if (subIds.indexOf(id) >= 0) { sub = id; id = 'beyond'; }
@@ -986,7 +995,8 @@
       });
       if (id === 'beyond') { showSub(sub || 'overview'); }
       var hash = (sub && sub !== 'overview') ? sub : id;
-      if (location.hash !== '#' + hash && (location.hash || scroll || sub)) {
+      track(hash);
+      if (!ownVisits && location.hash !== '#' + hash && (location.hash || scroll || sub)) {
         try { history.replaceState(null, '', '#' + hash); } catch (e) { /* sandboxed preview: keep the tab, skip the URL update */ }
       }
       if (scroll) {
@@ -1091,5 +1101,6 @@
     document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !modal.hidden) close(); });
   })();
 </script>
+<script data-goatcounter="https://fadi11.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </body>
 </html>
