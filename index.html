@@ -241,7 +241,8 @@
     .subtabs button:hover { color: var(--text); }
     .subtabs button.active { background: var(--accent-2); color: #06202a; border-color: transparent; font-weight: 700; }
     .sub-panel[hidden], .subtabs button[hidden], .card[hidden] { display: none; }
-    .hq { margin: 26px auto 0; max-width: 620px; text-align: center; }
+    .hq { margin: 26px 0 0; max-width: 620px; padding-left: 16px; border-left: 2px solid rgba(34,211,238,.45); }
+    .hq[hidden] { display: none; }
     .hq blockquote { margin: 0; font-style: italic; font-size: 1.02rem; line-height: 1.6; color: var(--text); }
     .hq figcaption { color: var(--accent-2); font-size: .82rem; margin-top: 6px; letter-spacing: .04em; }
     .hq button { margin-top: 8px; background: none; border: 0; color: var(--accent-2); cursor: pointer; font: inherit; font-size: .82rem; text-decoration: underline; padding: 0; }
@@ -718,8 +719,10 @@
     <div class="sub-panel" id="quotes" hidden>
       <h2 class="reveal">Quotes</h2>
       <p class="ph-intro reveal">Words I live by.</p>
-      <ul class="qt-list" id="qtList"></ul>
-      <p class="soon reveal">My favourite quotes are coming soon.</p>
+      <ul class="qt-list" id="qtList">
+        <li class="qt reveal"><p class="qt-body">&ldquo;A man with a watch knows what time it is. A man with two watches is never sure.&rdquo;</p><p class="qt-by">Segal&rsquo;s law, a proverb that goes back to the San Diego Union, 1930</p></li>
+        <li class="qt reveal"><p class="qt-body">&ldquo;Any aeai [AI] smart enough to pass a Turing test is smart enough to know to fail it.&rdquo;</p><p class="qt-by">Ian McDonald, River of Gods (2004)</p></li>
+      </ul>
     </div>
   </div>
 </section>
