@@ -226,14 +226,26 @@
     .cert-ico { width: 26px; height: 26px; display: block; margin-bottom: .6rem; fill: none; stroke: var(--accent-2); stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
     .cm { position: fixed; inset: 0; background: rgba(5,8,14,.72); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); display: flex; align-items: center; justify-content: center; z-index: 50; padding: 20px; }
     .cm[hidden] { display: none !important; }
-    .cm-box { background: linear-gradient(170deg, #17202e 0%, #0e141e 100%); border: 1px solid rgba(34,211,238,.22); border-radius: 22px; padding: 1.6rem 1.4rem 1.3rem; max-width: 470px; max-height: 92vh; overflow: auto; width: 100%; text-align: center; position: relative; box-shadow: 0 20px 50px rgba(0,0,0,.45); }
+    .cm-box { background: linear-gradient(170deg, #17202e 0%, #0e141e 100%); border: 1px solid rgba(34,211,238,.22); border-radius: 22px; padding: 1.6rem 1.4rem 1.3rem; max-width: 600px; max-height: 92vh; overflow: auto; width: 100%; text-align: center; position: relative; box-shadow: 0 20px 50px rgba(0,0,0,.45); }
     .cm-box h3 { margin: 0 2rem 1.1rem; font-size: 1.12rem; line-height: 1.35; color: var(--text); letter-spacing: .01em; }
     .cm-badge { min-height: 300px; display: flex; align-items: center; justify-content: center; position: relative; }
     .cm-badge::before { content: ""; position: absolute; width: 360px; height: 360px; border-radius: 50%; background: radial-gradient(circle, rgba(34,211,238,.22) 0%, rgba(184,134,43,.10) 45%, transparent 70%); pointer-events: none; }
+    .cm-hero { display: flex; gap: 24px; align-items: center; text-align: left; padding-top: .4rem; }
+    .cm-ring { flex: 0 0 282px; width: 282px; position: relative; border-radius: 22px; padding: 6px; background: radial-gradient(circle at 50% 40%, rgba(245,210,122,.28) 0%, rgba(34,211,238,.10) 60%, transparent 80%); }
+    .cm-txt { min-width: 0; }
+    .cm-txt h3 { margin: 0 0 8px; font-size: 1.08rem; line-height: 1.35; text-align: left; }
+    .cm-issuer { color: var(--gold, #f5d27a); font-size: .78rem; letter-spacing: .1em; text-transform: uppercase; margin: 0 0 6px; }
+    .cm-txt .cm-verified { margin: 0 0 16px; }
+    .cm-txt .cm-link { margin-top: 0; }
+    @media (max-width: 560px) {
+      .cm-hero { flex-direction: column; text-align: center; }
+      .cm-txt { text-align: center; }
+      .cm-txt h3 { text-align: center; }
+    }
     .cm-embed { position: relative; }
-    .cm-embed:not([hidden]) { display: flex; justify-content: center; padding: 22px 18px; border-radius: 22px; background: radial-gradient(circle at 50% 30%, #ffffff 0%, #e8eef7 55%, #cfd9e8 100%); box-shadow: inset 0 0 0 1px rgba(255,255,255,.7), 0 0 0 6px rgba(34,211,238,.10), 0 22px 50px rgba(0,0,0,.5); }
+    .cm-embed:not([hidden]) { display: flex; justify-content: center; padding: 14px 14px; border-radius: 22px; background: radial-gradient(circle at 50% 30%, #ffffff 0%, #e8eef7 55%, #cfd9e8 100%); box-shadow: inset 0 0 0 1px rgba(255,255,255,.7), 0 0 0 6px rgba(34,211,238,.10), 0 22px 50px rgba(0,0,0,.5); }
     .cm-embed:not([hidden]) iframe { background: transparent; }
-    .cm-embed iframe { border-radius: 16px; }
+    .cm-embed iframe { border-radius: 16px; width: 250px !important; height: 450px !important; min-width: 250px; border: 0; display: block; }
     .cm-img { min-height: 160px; display: flex; flex-direction: column; align-items: center; justify-content: center; }
     .cm-img img { max-width: 240px; width: 100%; height: auto; }
     .cm-missing { color: var(--muted); font-size: .9rem; margin: .5rem 0; }
@@ -860,8 +872,8 @@
 <div id="certModal" class="cm" hidden role="dialog" aria-modal="true" aria-labelledby="cmTitle">
   <div class="cm-box">
     <button type="button" class="cm-x" aria-label="Close">&times;</button>
-    <h3 id="cmTitle"></h3>
-    <div class="cm-badge" id="cmBadge">
+    <div class="cm-hero">
+      <div class="cm-ring">
 <div class="cm-embed" data-id="c505c6f2-e102-431f-925e-a1e8f06035a9" hidden><div data-iframe-width="250" data-iframe-height="450" data-share-badge-id="c505c6f2-e102-431f-925e-a1e8f06035a9" data-share-badge-host="https://www.credly.com"></div></div>
 <div class="cm-embed" data-id="861360c6-f94e-44aa-a3d6-93fdef03c94c" hidden><div data-iframe-width="250" data-iframe-height="450" data-share-badge-id="861360c6-f94e-44aa-a3d6-93fdef03c94c" data-share-badge-host="https://www.credly.com"></div></div>
 <div class="cm-embed" data-id="36c4163b-4f2a-4ef6-9071-1ad6c777629f" hidden><div data-iframe-width="250" data-iframe-height="450" data-share-badge-id="36c4163b-4f2a-4ef6-9071-1ad6c777629f" data-share-badge-host="https://www.credly.com"></div></div>
@@ -871,10 +883,15 @@
 <div class="cm-embed" data-id="2c54474b-e17f-49fe-bcb4-312aed1af1be" hidden><div data-iframe-width="250" data-iframe-height="450" data-share-badge-id="2c54474b-e17f-49fe-bcb4-312aed1af1be" data-share-badge-host="https://www.credly.com"></div></div>
 <div class="cm-embed" data-id="6758595d-105b-4b3b-9e0d-cc554ae21a98" hidden><div data-iframe-width="250" data-iframe-height="450" data-share-badge-id="6758595d-105b-4b3b-9e0d-cc554ae21a98" data-share-badge-host="https://www.credly.com"></div></div>
 <div class="cm-embed" data-id="4891eee7-36c5-4b67-b9a5-b22f76708ff0" hidden><div data-iframe-width="250" data-iframe-height="450" data-share-badge-id="4891eee7-36c5-4b67-b9a5-b22f76708ff0" data-share-badge-host="https://www.credly.com"></div></div>
-</div>
-    <script type="text/javascript" async src="//cdn.credly.com/assets/utilities/embed.js"></script>
-    <p class="cm-verified">Verified credential</p>
-    <a id="cmLink" class="cm-link" target="_blank" rel="noopener" href="https://www.credly.com/users/fadi-sakkal11">View on Credly &nearr;</a>
+      </div>
+      <script type="text/javascript" async src="//cdn.credly.com/assets/utilities/embed.js"></script>
+      <div class="cm-txt">
+        <p class="cm-issuer" id="cmIssuer"></p>
+        <h3 id="cmTitle"></h3>
+        <p class="cm-verified">Verified credential</p>
+        <a id="cmLink" class="cm-link" target="_blank" rel="noopener" href="https://www.credly.com/users/fadi-sakkal11">View on Credly &nearr;</a>
+      </div>
+    </div>
   </div>
 </div>
 <script>
@@ -895,6 +912,9 @@
       title.textContent = card.getAttribute('data-title') || '';
       var url = card.getAttribute('data-credly') || 'https://www.credly.com/users/fadi-sakkal11';
       link.href = url;
+      var issuers = { pan: 'Palo Alto Networks', cisco: 'Cisco', comptia: 'CompTIA', aws: 'Amazon Web Services', checkpoint: 'Check Point' };
+      var badge = card.getAttribute('data-badge') || '';
+      document.getElementById('cmIssuer').textContent = issuers[badge.split('/').pop().split('-')[0]] || '';
       showOnly(url.split('/').pop());
       modal.hidden = false;
       closeBtn.focus();
