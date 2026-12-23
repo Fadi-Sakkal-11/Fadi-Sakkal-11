@@ -222,16 +222,16 @@
     /* Beyond work */
     .bw-head { display: flex; align-items: center; gap: .9rem; }
     #overview .cards { grid-template-columns: repeat(auto-fit, minmax(min(340px, 100%), 1fr)); }
-    .song { display: flex; gap: 28px; align-items: center; background: var(--card); border: 1px solid var(--border); border-radius: 18px; padding: 20px; pointer-events: auto; }
-    .song + .song { margin-top: 18px; }
-    .song-player { flex: 0 0 300px; width: 300px; height: 352px; border: 0; border-radius: 12px; background: #0e141e; }
-    .song-info { min-width: 0; }
+    .song { display: flex; gap: 26px; align-items: center; background: var(--card); border: 1px solid var(--border); border-radius: 18px; padding: 16px; pointer-events: auto; }
+    .song + .song { margin-top: 14px; }
+    .song-player { flex: 0 1 440px; min-width: 0; width: 440px; height: 152px; border: 0; border-radius: 12px; background: #0e141e; }
+    .song-info { flex: 1 1 220px; min-width: 0; font-size: .94rem; }
     .song-tag { display: inline-block; font-size: .74rem; color: var(--accent-2); border: 1px solid rgba(34,211,238,.35); border-radius: 999px; padding: .1rem .7rem; margin-bottom: 12px; }
-    .song h3 { font-size: 1.35rem; line-height: 1.3; }
-    .song-artist { color: var(--muted); margin: 4px 0 18px; }
-    .song dl div { display: flex; gap: 14px; margin-bottom: 6px; }
+    .song h3 { font-size: 1.15rem; line-height: 1.3; }
+    .song-artist { color: var(--muted); margin: 2px 0 10px; }
+    .song dl div { display: flex; gap: 12px; margin-bottom: 2px; }
     .song dt { color: var(--muted); flex: 0 0 74px; }
-    .song-link { display: inline-block; margin-top: 14px; color: var(--accent-2); }
+    .song-link { display: inline-block; margin-top: 8px; color: var(--accent-2); }
     @media (max-width: 640px) { .song { flex-direction: column; align-items: stretch; } .song-player { flex: none; width: 100%; } }
     .soon { border: 1px dashed var(--border); border-radius: 16px; padding: 28px 20px; text-align: center; color: var(--muted); }
     .qt-list:empty { display: none; }
@@ -656,7 +656,7 @@
       <p class="ph-intro reveal">Music I keep coming back to.</p>
       <!-- One song = one <article>. Change the ID after /track/ and the text beside it. -->
       <article class="song reveal">
-        <iframe class="song-player" title="Spotify player: Shadow of the Day by Linkin Park" src="https://open.spotify.com/embed/track/0OYcEfskah1egYHjYRvbg1?theme=0" width="300" height="352" loading="lazy" allow="encrypted-media; clipboard-write; fullscreen; picture-in-picture"></iframe>
+        <iframe class="song-player" title="Spotify player: Shadow of the Day by Linkin Park" src="https://open.spotify.com/embed/track/0OYcEfskah1egYHjYRvbg1?theme=0" width="440" height="152" loading="lazy" allow="encrypted-media; clipboard-write; fullscreen; picture-in-picture"></iframe>
         <div class="song-info">
           <h3>Shadow of the Day</h3>
           <p class="song-artist">Linkin Park</p>
@@ -665,6 +665,54 @@
             <div><dt>Released</dt><dd>May 2007</dd></div>
           </dl>
           <a class="song-link" href="https://open.spotify.com/track/0OYcEfskah1egYHjYRvbg1" target="_blank" rel="noopener">Open in Spotify &nearr;</a>
+        </div>
+      </article>
+      <article class="song reveal">
+        <iframe class="song-player" title="Spotify player: Let Down by Radiohead" src="https://open.spotify.com/embed/track/4aOAzvRdOsZSwZIgwcdeL0?theme=0" width="440" height="152" loading="lazy" allow="encrypted-media; clipboard-write; fullscreen; picture-in-picture"></iframe>
+        <div class="song-info">
+          <h3>Let Down</h3>
+          <p class="song-artist">Radiohead</p>
+          <dl>
+            <div><dt>Album</dt><dd>OK Computer</dd></div>
+            <div><dt>Released</dt><dd>May 1997</dd></div>
+          </dl>
+          <a class="song-link" href="https://open.spotify.com/track/4aOAzvRdOsZSwZIgwcdeL0" target="_blank" rel="noopener">Open in Spotify &nearr;</a>
+        </div>
+      </article>
+      <article class="song reveal">
+        <iframe class="song-player" title="Spotify player: High and Dry by Radiohead" src="https://open.spotify.com/embed/track/2a1iMaoWQ5MnvLFBDv4qkf?theme=0" width="440" height="152" loading="lazy" allow="encrypted-media; clipboard-write; fullscreen; picture-in-picture"></iframe>
+        <div class="song-info">
+          <h3>High and Dry</h3>
+          <p class="song-artist">Radiohead</p>
+          <dl>
+            <div><dt>Album</dt><dd>The Bends</dd></div>
+            <div><dt>Released</dt><dd>March 1995</dd></div>
+          </dl>
+          <a class="song-link" href="https://open.spotify.com/track/2a1iMaoWQ5MnvLFBDv4qkf" target="_blank" rel="noopener">Open in Spotify &nearr;</a>
+        </div>
+      </article>
+      <article class="song reveal">
+        <iframe class="song-player" title="Spotify player: Street Spirit (Fade Out) by Radiohead" src="https://open.spotify.com/embed/track/2QwObYJWyJTiozvs0RI7CF?theme=0" width="440" height="152" loading="lazy" allow="encrypted-media; clipboard-write; fullscreen; picture-in-picture"></iframe>
+        <div class="song-info">
+          <h3>Street Spirit (Fade Out)</h3>
+          <p class="song-artist">Radiohead</p>
+          <dl>
+            <div><dt>Album</dt><dd>The Bends</dd></div>
+            <div><dt>Released</dt><dd>March 1995</dd></div>
+          </dl>
+          <a class="song-link" href="https://open.spotify.com/track/2QwObYJWyJTiozvs0RI7CF" target="_blank" rel="noopener">Open in Spotify &nearr;</a>
+        </div>
+      </article>
+      <article class="song reveal">
+        <iframe class="song-player" title="Spotify player: Fake Plastic Trees by Radiohead" src="https://open.spotify.com/embed/track/73CKjW3vsUXRpy3NnX4H7F?theme=0" width="440" height="152" loading="lazy" allow="encrypted-media; clipboard-write; fullscreen; picture-in-picture"></iframe>
+        <div class="song-info">
+          <h3>Fake Plastic Trees</h3>
+          <p class="song-artist">Radiohead</p>
+          <dl>
+            <div><dt>Album</dt><dd>The Bends</dd></div>
+            <div><dt>Released</dt><dd>March 1995</dd></div>
+          </dl>
+          <a class="song-link" href="https://open.spotify.com/track/73CKjW3vsUXRpy3NnX4H7F" target="_blank" rel="noopener">Open in Spotify &nearr;</a>
         </div>
       </article>
     </div>
