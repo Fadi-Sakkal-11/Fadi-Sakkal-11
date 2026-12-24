@@ -24,7 +24,7 @@
       try { t = localStorage.getItem('theme'); } catch (e) {}
       if (t !== 'light' && t !== 'dark') t = window.matchMedia && matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
       document.documentElement.setAttribute('data-theme', t);
-      document.querySelector('meta[name=theme-color]').content = t === 'light' ? '#f5f7fa' : '#0b1017';
+      document.querySelector('meta[name=theme-color]').content = t === 'light' ? '#0f2547' : '#0b1017';
     })();
   </script>
   <style>
@@ -241,7 +241,8 @@
     #overview .cards { grid-template-columns: repeat(auto-fit, minmax(min(340px, 100%), 1fr)); }
     .song { display: flex; gap: 26px; align-items: center; background: var(--card); border: 1px solid var(--border); border-radius: 18px; padding: 16px; pointer-events: auto; }
     .song + .song { margin-top: 14px; }
-    .song-player { flex: 0 1 440px; min-width: 0; width: 440px; height: 152px; border: 0; border-radius: 12px; background: #0e141e; }
+    .song-frame { flex: 0 1 440px; min-width: 0; height: 152px; position: relative; overflow: hidden; border-radius: 12px; }
+    .song-player { display: block; width: 100%; height: 152px; border: 0; background: #0e141e; }
     .song-info { flex: 1 1 220px; min-width: 0; font-size: .94rem; }
     .song-tag { display: inline-block; font-size: .74rem; color: var(--accent-2); border: 1px solid rgba(34,211,238,.35); border-radius: 999px; padding: .1rem .7rem; margin-bottom: 12px; }
     .song h3 { font-size: 1.15rem; line-height: 1.3; }
@@ -249,7 +250,7 @@
     .song dl div { display: flex; gap: 12px; margin-bottom: 2px; }
     .song dt { color: var(--muted); flex: 0 0 74px; }
     .song-link { display: inline-block; margin-top: 8px; color: var(--accent-2); }
-    @media (max-width: 640px) { .song { flex-direction: column; align-items: stretch; } .song-player { flex: none; width: 100%; } .song-info { flex: none; padding: 0 4px 4px; } .song { gap: 14px; } }
+    @media (max-width: 640px) { .song { flex-direction: column; align-items: stretch; } .song-frame { flex: none; width: 100%; } .song-info { flex: none; padding: 0 4px 4px; } .song { gap: 14px; } }
     .card-link { cursor: pointer; pointer-events: auto; }
     .player { background: var(--card); border: 1px solid var(--border); border-radius: 18px; padding: 26px; }
     .player + .player { margin-top: 18px; }
@@ -490,28 +491,25 @@
     /* Light theme */
     :root[data-theme="light"] {
       color-scheme: light;
-      --bg: #f5f7fa;
+      --bg: #e6edf6;
       --card: #ffffff;
-      --text: #14202e;
-      --muted: #556372;
-      --accent: #2563eb;
-      --accent-2: #0b7285;
+      --text: #12233c;
+      --muted: #4a5b72;
+      --accent: #1d4ed8;
+      --accent-2: #0f4c8a;
       --palo: #e8481c;
-      --border: #d8e0e9;
+      --border: #c6d3e3;
       --gold: #8a6210;
     }
     [data-theme="light"] .bg-glow { opacity: .55; }
-    [data-theme="light"] .eyebrow { background: rgba(255,255,255,.8); }
-    [data-theme="light"] .hub-tip { background: rgba(255,255,255,.88); border-color: rgba(11,114,133,.3); }
-    [data-theme="light"] .tabs { background: rgba(245,247,250,.86); }
-    [data-theme="light"] .btn { background: linear-gradient(135deg, rgba(37,99,235,.12), rgba(11,114,133,.07)); }
+    [data-theme="light"] .hub-tip { background: rgba(255,255,255,.88); border-color: rgba(15,76,138,.3); }
     [data-theme="light"] li, [data-theme="light"] .sase p { color: #2d3b4a; }
     [data-theme="light"] .card.expired { opacity: .85; }
     [data-theme="light"] .flag, [data-theme="light"] .ph-loc .flag { box-shadow: 0 0 0 1px rgba(20,32,46,.18); }
-    [data-theme="light"] .song-tag, [data-theme="light"] .subtabs button, [data-theme="light"] .more-btn { border-color: rgba(11,114,133,.35); }
-    [data-theme="light"] .more-btn { background: rgba(11,114,133,.06); }
-    [data-theme="light"] .more-btn:hover { background: rgba(11,114,133,.12); }
-    [data-theme="light"] .subtabs button.active { color: #fff; border-color: transparent; }
+    [data-theme="light"] .song-tag, [data-theme="light"] .subtabs button, [data-theme="light"] .more-btn { border-color: rgba(15,76,138,.35); }
+    [data-theme="light"] .more-btn { background: rgba(15,76,138,.06); }
+    [data-theme="light"] .more-btn:hover { background: rgba(15,76,138,.12); }
+    [data-theme="light"] .subtabs button.active { background: #12305c; color: #fff; border-color: transparent; }
     [data-theme="light"] .sk .tag { background: #f3f6f9; color: #3b4957; }
     [data-theme="light"] .sk.palo .tag { background: rgba(232,72,28,.07); color: var(--text); }
     [data-theme="light"] .photo, [data-theme="light"] .book { box-shadow: 0 8px 24px rgba(20,32,46,.09); }
@@ -522,7 +520,30 @@
     [data-theme="light"] .cm-box { background: #fff; border-color: var(--border); box-shadow: 0 20px 50px rgba(20,32,46,.25); }
     [data-theme="light"] .cm-embed:not([hidden]) { box-shadow: inset 0 0 0 1px rgba(20,32,46,.08), 0 10px 26px rgba(20,32,46,.14); }
     [data-theme="light"] .cm-verified { color: var(--accent-2); }
-    [data-theme="light"] .cm-link { color: #fff; }
+    [data-theme="light"] .cm-link { background: #12305c; color: #fff; box-shadow: 0 8px 20px rgba(18,48,92,.25); }
+    /* Dark blue header, menu and footer: these keep the dark theme's text colours */
+    [data-theme="light"] header.hero, [data-theme="light"] .tabs, [data-theme="light"] footer {
+      --card: #16325c; --text: #eef4fb; --muted: #afc0d8; --accent: #3b82f6; --accent-2: #5fd4ee; --palo: #fa582d; --border: rgba(255,255,255,.16);
+      color: var(--text);
+    }
+    [data-theme="light"] header.hero {
+      background:
+        radial-gradient(45% 90% at 88% 0%, rgba(34,211,238,.20), transparent 70%),
+        radial-gradient(50% 90% at 8% 0%, rgba(59,130,246,.34), transparent 72%),
+        linear-gradient(180deg, #0f2547, #12305c);
+    }
+    [data-theme="light"] .eyebrow { background: rgba(255,255,255,.07); }
+    [data-theme="light"] .tabs { background: rgba(15,37,71,.95); }
+    [data-theme="light"] footer { background: #0f2547; border-top: 0; color: var(--muted); }
+    [data-theme="light"] h2, [data-theme="light"] h3, [data-theme="light"] h4, [data-theme="light"] .pl-stats b { color: #12305c; }
+    /* Spotify has no light player: turn the dark one light, leaving the album cover as it is */
+    [data-theme="light"] .song-player { background: #1f1f1f; }
+    [data-theme="light"] .song-frame { box-shadow: 0 0 0 1px var(--border); }
+    [data-theme="light"] .song-frame::after {
+      content: ""; position: absolute; inset: 0; pointer-events: none;
+      -webkit-backdrop-filter: invert(1) hue-rotate(180deg) brightness(1.08); backdrop-filter: invert(1) hue-rotate(180deg) brightness(1.08);
+      clip-path: path(evenodd, "M0 0H1200V152H0Z M18 12H102A6 6 0 0 1 108 18V102A6 6 0 0 1 102 108H18A6 6 0 0 1 12 102V18A6 6 0 0 1 18 12Z");
+    }
 
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after {
@@ -1176,7 +1197,7 @@
       <p class="ph-intro reveal">Music I keep coming back to.</p>
       <!-- One song = one <article>. Change the ID after /track/ and the text beside it. -->
       <article class="song reveal">
-        <iframe class="song-player" title="Spotify player: Shadow of the Day by Linkin Park" src="https://open.spotify.com/embed/track/0OYcEfskah1egYHjYRvbg1?theme=0" width="440" height="152" loading="lazy" allow="encrypted-media; clipboard-write; fullscreen; picture-in-picture"></iframe>
+        <div class="song-frame"><iframe class="song-player" title="Spotify player: Shadow of the Day by Linkin Park" src="https://open.spotify.com/embed/track/0OYcEfskah1egYHjYRvbg1?theme=0" width="440" height="152" loading="lazy" allow="encrypted-media; clipboard-write; fullscreen; picture-in-picture"></iframe></div>
         <div class="song-info">
           <h3>Shadow of the Day</h3>
           <p class="song-artist">Linkin Park</p>
@@ -1188,7 +1209,7 @@
         </div>
       </article>
       <article class="song reveal">
-        <iframe class="song-player" title="Spotify player: Let Down by Radiohead" src="https://open.spotify.com/embed/track/4aOAzvRdOsZSwZIgwcdeL0?theme=0" width="440" height="152" loading="lazy" allow="encrypted-media; clipboard-write; fullscreen; picture-in-picture"></iframe>
+        <div class="song-frame"><iframe class="song-player" title="Spotify player: Let Down by Radiohead" src="https://open.spotify.com/embed/track/4aOAzvRdOsZSwZIgwcdeL0?theme=0" width="440" height="152" loading="lazy" allow="encrypted-media; clipboard-write; fullscreen; picture-in-picture"></iframe></div>
         <div class="song-info">
           <h3>Let Down</h3>
           <p class="song-artist">Radiohead</p>
@@ -1200,7 +1221,7 @@
         </div>
       </article>
       <article class="song reveal">
-        <iframe class="song-player" title="Spotify player: High and Dry by Radiohead" src="https://open.spotify.com/embed/track/2a1iMaoWQ5MnvLFBDv4qkf?theme=0" width="440" height="152" loading="lazy" allow="encrypted-media; clipboard-write; fullscreen; picture-in-picture"></iframe>
+        <div class="song-frame"><iframe class="song-player" title="Spotify player: High and Dry by Radiohead" src="https://open.spotify.com/embed/track/2a1iMaoWQ5MnvLFBDv4qkf?theme=0" width="440" height="152" loading="lazy" allow="encrypted-media; clipboard-write; fullscreen; picture-in-picture"></iframe></div>
         <div class="song-info">
           <h3>High and Dry</h3>
           <p class="song-artist">Radiohead</p>
@@ -1212,7 +1233,7 @@
         </div>
       </article>
       <article class="song reveal">
-        <iframe class="song-player" title="Spotify player: Street Spirit (Fade Out) by Radiohead" src="https://open.spotify.com/embed/track/2QwObYJWyJTiozvs0RI7CF?theme=0" width="440" height="152" loading="lazy" allow="encrypted-media; clipboard-write; fullscreen; picture-in-picture"></iframe>
+        <div class="song-frame"><iframe class="song-player" title="Spotify player: Street Spirit (Fade Out) by Radiohead" src="https://open.spotify.com/embed/track/2QwObYJWyJTiozvs0RI7CF?theme=0" width="440" height="152" loading="lazy" allow="encrypted-media; clipboard-write; fullscreen; picture-in-picture"></iframe></div>
         <div class="song-info">
           <h3>Street Spirit (Fade Out)</h3>
           <p class="song-artist">Radiohead</p>
@@ -1224,7 +1245,7 @@
         </div>
       </article>
       <article class="song reveal">
-        <iframe class="song-player" title="Spotify player: Fake Plastic Trees by Radiohead" src="https://open.spotify.com/embed/track/73CKjW3vsUXRpy3NnX4H7F?theme=0" width="440" height="152" loading="lazy" allow="encrypted-media; clipboard-write; fullscreen; picture-in-picture"></iframe>
+        <div class="song-frame"><iframe class="song-player" title="Spotify player: Fake Plastic Trees by Radiohead" src="https://open.spotify.com/embed/track/73CKjW3vsUXRpy3NnX4H7F?theme=0" width="440" height="152" loading="lazy" allow="encrypted-media; clipboard-write; fullscreen; picture-in-picture"></iframe></div>
         <div class="song-info">
           <h3>Fake Plastic Trees</h3>
           <p class="song-artist">Radiohead</p>
@@ -1236,7 +1257,7 @@
         </div>
       </article>
       <article class="song reveal">
-        <iframe class="song-player" title="Spotify player: Emsekni B Eydi by Ayloul" src="https://open.spotify.com/embed/track/4R97D5BbATpAJ30s4EY7a0?theme=0" width="440" height="152" loading="lazy" allow="encrypted-media; clipboard-write; fullscreen; picture-in-picture"></iframe>
+        <div class="song-frame"><iframe class="song-player" title="Spotify player: Emsekni B Eydi by Ayloul" src="https://open.spotify.com/embed/track/4R97D5BbATpAJ30s4EY7a0?theme=0" width="440" height="152" loading="lazy" allow="encrypted-media; clipboard-write; fullscreen; picture-in-picture"></iframe></div>
         <div class="song-info">
           <h3>Emsekni B Eydi</h3>
           <p class="song-artist">Ayloul</p>
@@ -1248,7 +1269,7 @@
         </div>
       </article>
       <article class="song reveal">
-        <iframe class="song-player" title="Spotify player: Ana Bakhaf Min El Commitment by JadaL" src="https://open.spotify.com/embed/track/5DJLUHviIEbqG1uXaoNzaq?theme=0" width="440" height="152" loading="lazy" allow="encrypted-media; clipboard-write; fullscreen; picture-in-picture"></iframe>
+        <div class="song-frame"><iframe class="song-player" title="Spotify player: Ana Bakhaf Min El Commitment by JadaL" src="https://open.spotify.com/embed/track/5DJLUHviIEbqG1uXaoNzaq?theme=0" width="440" height="152" loading="lazy" allow="encrypted-media; clipboard-write; fullscreen; picture-in-picture"></iframe></div>
         <div class="song-info">
           <h3>Ana Bakhaf Min El Commitment</h3>
           <p class="song-artist">JadaL</p>
@@ -1260,7 +1281,7 @@
         </div>
       </article>
       <article class="song reveal">
-        <iframe class="song-player" title="Spotify player: Temporary Peace by Anathema" src="https://open.spotify.com/embed/track/182ANytzUvo2tZGHjSWlZV?theme=0" width="440" height="152" loading="lazy" allow="encrypted-media; clipboard-write; fullscreen; picture-in-picture"></iframe>
+        <div class="song-frame"><iframe class="song-player" title="Spotify player: Temporary Peace by Anathema" src="https://open.spotify.com/embed/track/182ANytzUvo2tZGHjSWlZV?theme=0" width="440" height="152" loading="lazy" allow="encrypted-media; clipboard-write; fullscreen; picture-in-picture"></iframe></div>
         <div class="song-info">
           <h3>Temporary Peace</h3>
           <p class="song-artist">Anathema</p>
@@ -1272,7 +1293,7 @@
         </div>
       </article>
       <article class="song reveal">
-        <iframe class="song-player" title="Spotify player: Salad Days by Mac DeMarco" src="https://open.spotify.com/embed/track/5VdaMUzoQetwxQwtWAd022?theme=0" width="440" height="152" loading="lazy" allow="encrypted-media; clipboard-write; fullscreen; picture-in-picture"></iframe>
+        <div class="song-frame"><iframe class="song-player" title="Spotify player: Salad Days by Mac DeMarco" src="https://open.spotify.com/embed/track/5VdaMUzoQetwxQwtWAd022?theme=0" width="440" height="152" loading="lazy" allow="encrypted-media; clipboard-write; fullscreen; picture-in-picture"></iframe></div>
         <div class="song-info">
           <h3>Salad Days</h3>
           <p class="song-artist">Mac DeMarco</p>
@@ -1284,7 +1305,7 @@
         </div>
       </article>
       <article class="song reveal">
-        <iframe class="song-player" title="Spotify player: Waving at the Window by Travis" src="https://open.spotify.com/embed/track/2es8qAxNGOGFgCcKDg1tga?theme=0" width="440" height="152" loading="lazy" allow="encrypted-media; clipboard-write; fullscreen; picture-in-picture"></iframe>
+        <div class="song-frame"><iframe class="song-player" title="Spotify player: Waving at the Window by Travis" src="https://open.spotify.com/embed/track/2es8qAxNGOGFgCcKDg1tga?theme=0" width="440" height="152" loading="lazy" allow="encrypted-media; clipboard-write; fullscreen; picture-in-picture"></iframe></div>
         <div class="song-info">
           <h3>Waving at the Window</h3>
           <p class="song-artist">Travis</p>
@@ -1296,7 +1317,7 @@
         </div>
       </article>
       <article class="song reveal">
-        <iframe class="song-player" title="Spotify player: Love Lost by The Temper Trap" src="https://open.spotify.com/embed/track/0CWIrDQJ9A6vvyhwAzLDeF?theme=0" width="440" height="152" loading="lazy" allow="encrypted-media; clipboard-write; fullscreen; picture-in-picture"></iframe>
+        <div class="song-frame"><iframe class="song-player" title="Spotify player: Love Lost by The Temper Trap" src="https://open.spotify.com/embed/track/0CWIrDQJ9A6vvyhwAzLDeF?theme=0" width="440" height="152" loading="lazy" allow="encrypted-media; clipboard-write; fullscreen; picture-in-picture"></iframe></div>
         <div class="song-info">
           <h3>Love Lost</h3>
           <p class="song-artist">The Temper Trap</p>
@@ -1308,7 +1329,7 @@
         </div>
       </article>
       <article class="song reveal">
-        <iframe class="song-player" title="Spotify player: All I Wanted by Paramore" src="https://open.spotify.com/embed/track/1Bv3h7Vc4AaYA2BcSM3rVd?theme=0" width="440" height="152" loading="lazy" allow="encrypted-media; clipboard-write; fullscreen; picture-in-picture"></iframe>
+        <div class="song-frame"><iframe class="song-player" title="Spotify player: All I Wanted by Paramore" src="https://open.spotify.com/embed/track/1Bv3h7Vc4AaYA2BcSM3rVd?theme=0" width="440" height="152" loading="lazy" allow="encrypted-media; clipboard-write; fullscreen; picture-in-picture"></iframe></div>
         <div class="song-info">
           <h3>All I Wanted</h3>
           <p class="song-artist">Paramore</p>
@@ -1320,7 +1341,7 @@
         </div>
       </article>
       <article class="song reveal">
-        <iframe class="song-player" title="Spotify player: Lazarus by Porcupine Tree" src="https://open.spotify.com/embed/track/4xnztDfQLOzEBi5yxKAkhM?theme=0" width="440" height="152" loading="lazy" allow="encrypted-media; clipboard-write; fullscreen; picture-in-picture"></iframe>
+        <div class="song-frame"><iframe class="song-player" title="Spotify player: Lazarus by Porcupine Tree" src="https://open.spotify.com/embed/track/4xnztDfQLOzEBi5yxKAkhM?theme=0" width="440" height="152" loading="lazy" allow="encrypted-media; clipboard-write; fullscreen; picture-in-picture"></iframe></div>
         <div class="song-info">
           <h3>Lazarus</h3>
           <p class="song-artist">Porcupine Tree</p>
@@ -1332,7 +1353,7 @@
         </div>
       </article>
       <article class="song reveal">
-        <iframe class="song-player" title="Spotify player: Eden (Orchestra Version) by Hooverphonic" src="https://open.spotify.com/embed/track/7ILhXjYNalAtfI0sPC6rIM?theme=0" width="440" height="152" loading="lazy" allow="encrypted-media; clipboard-write; fullscreen; picture-in-picture"></iframe>
+        <div class="song-frame"><iframe class="song-player" title="Spotify player: Eden (Orchestra Version) by Hooverphonic" src="https://open.spotify.com/embed/track/7ILhXjYNalAtfI0sPC6rIM?theme=0" width="440" height="152" loading="lazy" allow="encrypted-media; clipboard-write; fullscreen; picture-in-picture"></iframe></div>
         <div class="song-info">
           <h3>Eden (Orchestra Version)</h3>
           <p class="song-artist">Hooverphonic</p>
@@ -1344,7 +1365,7 @@
         </div>
       </article>
       <article class="song reveal">
-        <iframe class="song-player" title="Spotify player: Stolen Dance by Milky Chance" src="https://open.spotify.com/embed/track/6vECYJHxYmm3Ydt3fF01pE?theme=0" width="440" height="152" loading="lazy" allow="encrypted-media; clipboard-write; fullscreen; picture-in-picture"></iframe>
+        <div class="song-frame"><iframe class="song-player" title="Spotify player: Stolen Dance by Milky Chance" src="https://open.spotify.com/embed/track/6vECYJHxYmm3Ydt3fF01pE?theme=0" width="440" height="152" loading="lazy" allow="encrypted-media; clipboard-write; fullscreen; picture-in-picture"></iframe></div>
         <div class="song-info">
           <h3>Stolen Dance</h3>
           <p class="song-artist">Milky Chance</p>
@@ -1356,7 +1377,7 @@
         </div>
       </article>
       <article class="song reveal">
-        <iframe class="song-player" title="Spotify player: Tupelo Honey by Van Morrison" src="https://open.spotify.com/embed/track/3L0qKdGE8s6csz8JVS0ecw?theme=0" width="440" height="152" loading="lazy" allow="encrypted-media; clipboard-write; fullscreen; picture-in-picture"></iframe>
+        <div class="song-frame"><iframe class="song-player" title="Spotify player: Tupelo Honey by Van Morrison" src="https://open.spotify.com/embed/track/3L0qKdGE8s6csz8JVS0ecw?theme=0" width="440" height="152" loading="lazy" allow="encrypted-media; clipboard-write; fullscreen; picture-in-picture"></iframe></div>
         <div class="song-info">
           <h3>Tupelo Honey</h3>
           <p class="song-artist">Van Morrison</p>
@@ -1368,7 +1389,7 @@
         </div>
       </article>
       <article class="song reveal">
-        <iframe class="song-player" title="Spotify player: Shape of My Heart by Sting" src="https://open.spotify.com/embed/track/6CKoWCWAqEVWVjpeoJXyNH?theme=0" width="440" height="152" loading="lazy" allow="encrypted-media; clipboard-write; fullscreen; picture-in-picture"></iframe>
+        <div class="song-frame"><iframe class="song-player" title="Spotify player: Shape of My Heart by Sting" src="https://open.spotify.com/embed/track/6CKoWCWAqEVWVjpeoJXyNH?theme=0" width="440" height="152" loading="lazy" allow="encrypted-media; clipboard-write; fullscreen; picture-in-picture"></iframe></div>
         <div class="song-info">
           <h3>Shape of My Heart</h3>
           <p class="song-artist">Sting</p>
@@ -1380,7 +1401,7 @@
         </div>
       </article>
       <article class="song reveal">
-        <iframe class="song-player" title="Spotify player: Shut Your Eyes by Snow Patrol" src="https://open.spotify.com/embed/track/1hoHsj9xwlnTFcUsWMW52P?theme=0" width="440" height="152" loading="lazy" allow="encrypted-media; clipboard-write; fullscreen; picture-in-picture"></iframe>
+        <div class="song-frame"><iframe class="song-player" title="Spotify player: Shut Your Eyes by Snow Patrol" src="https://open.spotify.com/embed/track/1hoHsj9xwlnTFcUsWMW52P?theme=0" width="440" height="152" loading="lazy" allow="encrypted-media; clipboard-write; fullscreen; picture-in-picture"></iframe></div>
         <div class="song-info">
           <h3>Shut Your Eyes</h3>
           <p class="song-artist">Snow Patrol</p>
@@ -1392,7 +1413,7 @@
         </div>
       </article>
       <article class="song reveal">
-        <iframe class="song-player" title="Spotify player: 99 Luftballons by Nena" src="https://open.spotify.com/embed/track/4ZhPLoMzZwewHLLjV1J15c?theme=0" width="440" height="152" loading="lazy" allow="encrypted-media; clipboard-write; fullscreen; picture-in-picture"></iframe>
+        <div class="song-frame"><iframe class="song-player" title="Spotify player: 99 Luftballons by Nena" src="https://open.spotify.com/embed/track/4ZhPLoMzZwewHLLjV1J15c?theme=0" width="440" height="152" loading="lazy" allow="encrypted-media; clipboard-write; fullscreen; picture-in-picture"></iframe></div>
         <div class="song-info">
           <h3>99 Luftballons</h3>
           <p class="song-artist">Nena</p>
@@ -1404,7 +1425,7 @@
         </div>
       </article>
       <article class="song reveal">
-        <iframe class="song-player" title="Spotify player: High Hopes by Pink Floyd" src="https://open.spotify.com/embed/track/236mI0lz8JdQjlmijARSwY?theme=0" width="440" height="152" loading="lazy" allow="encrypted-media; clipboard-write; fullscreen; picture-in-picture"></iframe>
+        <div class="song-frame"><iframe class="song-player" title="Spotify player: High Hopes by Pink Floyd" src="https://open.spotify.com/embed/track/236mI0lz8JdQjlmijARSwY?theme=0" width="440" height="152" loading="lazy" allow="encrypted-media; clipboard-write; fullscreen; picture-in-picture"></iframe></div>
         <div class="song-info">
           <h3>High Hopes</h3>
           <p class="song-artist">Pink Floyd</p>
@@ -1416,7 +1437,7 @@
         </div>
       </article>
       <article class="song reveal">
-        <iframe class="song-player" title="Spotify player: I’m Gonna Be (500 Miles) by The Proclaimers" src="https://open.spotify.com/embed/track/67iAlVNDDdddxqSD2EZhFs?theme=0" width="440" height="152" loading="lazy" allow="encrypted-media; clipboard-write; fullscreen; picture-in-picture"></iframe>
+        <div class="song-frame"><iframe class="song-player" title="Spotify player: I’m Gonna Be (500 Miles) by The Proclaimers" src="https://open.spotify.com/embed/track/67iAlVNDDdddxqSD2EZhFs?theme=0" width="440" height="152" loading="lazy" allow="encrypted-media; clipboard-write; fullscreen; picture-in-picture"></iframe></div>
         <div class="song-info">
           <h3>I’m Gonna Be (500 Miles)</h3>
           <p class="song-artist">The Proclaimers</p>
@@ -1428,7 +1449,7 @@
         </div>
       </article>
       <article class="song reveal">
-        <iframe class="song-player" title="Spotify player: Please Forgive Me by David Gray" src="https://open.spotify.com/embed/track/2H0oiflYrs8PPjOxZ5TdIu?theme=0" width="440" height="152" loading="lazy" allow="encrypted-media; clipboard-write; fullscreen; picture-in-picture"></iframe>
+        <div class="song-frame"><iframe class="song-player" title="Spotify player: Please Forgive Me by David Gray" src="https://open.spotify.com/embed/track/2H0oiflYrs8PPjOxZ5TdIu?theme=0" width="440" height="152" loading="lazy" allow="encrypted-media; clipboard-write; fullscreen; picture-in-picture"></iframe></div>
         <div class="song-info">
           <h3>Please Forgive Me</h3>
           <p class="song-artist">David Gray</p>
@@ -1440,7 +1461,7 @@
         </div>
       </article>
       <article class="song reveal">
-        <iframe class="song-player" title="Spotify player: Secrets by OneRepublic" src="https://open.spotify.com/embed/track/1NhPKVLsHhFUHIOZ32QnS2?theme=0" width="440" height="152" loading="lazy" allow="encrypted-media; clipboard-write; fullscreen; picture-in-picture"></iframe>
+        <div class="song-frame"><iframe class="song-player" title="Spotify player: Secrets by OneRepublic" src="https://open.spotify.com/embed/track/1NhPKVLsHhFUHIOZ32QnS2?theme=0" width="440" height="152" loading="lazy" allow="encrypted-media; clipboard-write; fullscreen; picture-in-picture"></iframe></div>
         <div class="song-info">
           <h3>Secrets</h3>
           <p class="song-artist">OneRepublic</p>
@@ -1452,7 +1473,7 @@
         </div>
       </article>
       <article class="song reveal">
-        <iframe class="song-player" title="Spotify player: B.O.B. (Bombs Over Baghdad) by Outkast" src="https://open.spotify.com/embed/track/3WibbMr6canxRJXhNtAvLU?theme=0" width="440" height="152" loading="lazy" allow="encrypted-media; clipboard-write; fullscreen; picture-in-picture"></iframe>
+        <div class="song-frame"><iframe class="song-player" title="Spotify player: B.O.B. (Bombs Over Baghdad) by Outkast" src="https://open.spotify.com/embed/track/3WibbMr6canxRJXhNtAvLU?theme=0" width="440" height="152" loading="lazy" allow="encrypted-media; clipboard-write; fullscreen; picture-in-picture"></iframe></div>
         <div class="song-info">
           <h3>B.O.B. (Bombs Over Baghdad)</h3>
           <p class="song-artist">Outkast</p>
@@ -1464,7 +1485,7 @@
         </div>
       </article>
       <article class="song reveal">
-        <iframe class="song-player" title="Spotify player: Dream Machines by Big Deal" src="https://open.spotify.com/embed/track/2IKncGPtWTdS4rGkHDKeV3?theme=0" width="440" height="152" loading="lazy" allow="encrypted-media; clipboard-write; fullscreen; picture-in-picture"></iframe>
+        <div class="song-frame"><iframe class="song-player" title="Spotify player: Dream Machines by Big Deal" src="https://open.spotify.com/embed/track/2IKncGPtWTdS4rGkHDKeV3?theme=0" width="440" height="152" loading="lazy" allow="encrypted-media; clipboard-write; fullscreen; picture-in-picture"></iframe></div>
         <div class="song-info">
           <h3>Dream Machines</h3>
           <p class="song-artist">Big Deal</p>
@@ -1476,7 +1497,7 @@
         </div>
       </article>
       <article class="song reveal">
-        <iframe class="song-player" title="Spotify player: Once by Roo Panes" src="https://open.spotify.com/embed/track/4Dcl3FClh4RfcBdOvC5O3f?theme=0" width="440" height="152" loading="lazy" allow="encrypted-media; clipboard-write; fullscreen; picture-in-picture"></iframe>
+        <div class="song-frame"><iframe class="song-player" title="Spotify player: Once by Roo Panes" src="https://open.spotify.com/embed/track/4Dcl3FClh4RfcBdOvC5O3f?theme=0" width="440" height="152" loading="lazy" allow="encrypted-media; clipboard-write; fullscreen; picture-in-picture"></iframe></div>
         <div class="song-info">
           <h3>Once</h3>
           <p class="song-artist">Roo Panes</p>
@@ -1488,7 +1509,7 @@
         </div>
       </article>
       <article class="song reveal">
-        <iframe class="song-player" title="Spotify player: Trouble by Coldplay" src="https://open.spotify.com/embed/track/0R8P9KfGJCDULmlEoBagcO?theme=0" width="440" height="152" loading="lazy" allow="encrypted-media; clipboard-write; fullscreen; picture-in-picture"></iframe>
+        <div class="song-frame"><iframe class="song-player" title="Spotify player: Trouble by Coldplay" src="https://open.spotify.com/embed/track/0R8P9KfGJCDULmlEoBagcO?theme=0" width="440" height="152" loading="lazy" allow="encrypted-media; clipboard-write; fullscreen; picture-in-picture"></iframe></div>
         <div class="song-info">
           <h3>Trouble</h3>
           <p class="song-artist">Coldplay</p>
@@ -1500,7 +1521,7 @@
         </div>
       </article>
       <article class="song reveal">
-        <iframe class="song-player" title="Spotify player: Read My Mind by The Killers" src="https://open.spotify.com/embed/track/7cX4PJz1old9fyFI8RlfgW?theme=0" width="440" height="152" loading="lazy" allow="encrypted-media; clipboard-write; fullscreen; picture-in-picture"></iframe>
+        <div class="song-frame"><iframe class="song-player" title="Spotify player: Read My Mind by The Killers" src="https://open.spotify.com/embed/track/7cX4PJz1old9fyFI8RlfgW?theme=0" width="440" height="152" loading="lazy" allow="encrypted-media; clipboard-write; fullscreen; picture-in-picture"></iframe></div>
         <div class="song-info">
           <h3>Read My Mind</h3>
           <p class="song-artist">The Killers</p>
@@ -1595,8 +1616,8 @@
     var line = '34,211,238', glow = '165,243,252', dot = '59,130,246', dotNear = '125,211,252';
     function ink() {
       var L = document.documentElement.getAttribute('data-theme') === 'light';
-      line = L ? '11,114,133' : '34,211,238'; glow = L ? '8,90,106' : '165,243,252';
-      dot = L ? '37,99,235' : '59,130,246'; dotNear = L ? '11,114,133' : '125,211,252';
+      line = L ? '15,76,138' : '34,211,238'; glow = L ? '18,48,92' : '165,243,252';
+      dot = L ? '37,99,235' : '59,130,246'; dotNear = L ? '15,76,138' : '125,211,252';
     }
     ink();
     window.addEventListener('themechange', ink);
@@ -1929,7 +1950,7 @@
     }
     function apply(t) {
       root.setAttribute('data-theme', t);
-      document.querySelector('meta[name=theme-color]').content = t === 'light' ? '#f5f7fa' : '#0b1017';
+      document.querySelector('meta[name=theme-color]').content = t === 'light' ? '#0f2547' : '#0b1017';
       label();
       window.dispatchEvent(new Event('themechange'));
     }
