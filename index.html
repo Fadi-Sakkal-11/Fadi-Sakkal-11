@@ -243,18 +243,21 @@
     .bw-head { display: flex; align-items: center; gap: .9rem; }
     #overview .cards { grid-template-columns: repeat(auto-fit, minmax(min(340px, 100%), 1fr)); }
     .song-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
-    .song { display: flex; flex-direction: column; gap: 12px; min-width: 0; background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 12px; pointer-events: auto; }
-    .song-frame { flex: none; width: 100%; height: 152px; position: relative; overflow: hidden; border-radius: 12px; }
+    .song { display: flex; flex-direction: column; min-width: 0; padding: 8px; border-radius: 22px; pointer-events: auto; background: linear-gradient(var(--card), var(--card)) padding-box, linear-gradient(135deg, rgba(34,211,238,.45), var(--border) 40%, var(--border) 65%, rgba(59,130,246,.45)) border-box; border: 1px solid transparent; transition: transform .25s ease, box-shadow .25s ease; }
+    .song:hover, .song:focus-within { transform: translateY(-4px); box-shadow: 0 16px 34px rgba(34,211,238,.14); }
+    @media (prefers-reduced-motion: reduce) { .song { transition: none; } .song:hover, .song:focus-within { transform: none; } }
+    .song-frame { flex: none; width: 100%; height: 152px; position: relative; overflow: hidden; border-radius: 15px; }
     .song-player { display: block; width: 100%; height: 152px; border: 0; background: #0e141e; }
     .fly-note { position: fixed; z-index: 50; pointer-events: none; line-height: 1; opacity: 0; }
-    .song-info { flex: 1; display: flex; flex-direction: column; min-width: 0; padding: 0 4px 4px; font-size: .86rem; }
+    .song-info { flex: 1; display: flex; align-items: center; gap: 14px; min-width: 0; padding: 14px 8px 8px 10px; }
+    .song-text { flex: 1; min-width: 0; }
     .song-tag { display: inline-block; font-size: .74rem; color: var(--accent-2); border: 1px solid rgba(34,211,238,.35); border-radius: 999px; padding: .1rem .7rem; margin-bottom: 12px; }
-    .song h3 { font-size: 1rem; line-height: 1.3; }
-    .song-artist { color: var(--muted); margin: 2px 0 10px; }
-    .song dl div { display: flex; gap: 12px; margin-bottom: 2px; }
-    .song dt { color: var(--muted); flex: 0 0 62px; }
+    .song h3 { font-size: 1.05rem; line-height: 1.3; letter-spacing: -.01em; }
+    .song-artist { color: var(--text); opacity: .85; font-size: .9rem; margin: 2px 0 0; }
+    .song-meta { color: var(--muted); font-size: .8rem; margin: 4px 0 0; }
+    .song-open { flex: 0 0 42px; height: 42px; border-radius: 50%; display: grid; place-items: center; color: var(--accent-2); background: rgba(34,211,238,.12); transition: background .2s, color .2s; }
+    .song-open:hover, .song-open:focus-visible { background: var(--accent-2); color: var(--card); }
     .song-link { display: inline-block; margin-top: 8px; color: var(--accent-2); }
-    .song .song-link { margin-top: auto; padding-top: 8px; }
     @media (max-width: 769px) { .song-grid { grid-template-columns: 1fr; } }
     .card-link { cursor: pointer; pointer-events: auto; }
     .player { background: var(--card); border: 1px solid var(--border); border-radius: 18px; padding: 26px; }
@@ -1225,337 +1228,309 @@
       <article class="song reveal">
         <div class="song-frame"><iframe class="song-player" title="Spotify player: Shadow of the Day by Linkin Park" src="https://open.spotify.com/embed/track/0OYcEfskah1egYHjYRvbg1?theme=0" width="440" height="152" loading="lazy" allow="encrypted-media; clipboard-write; fullscreen; picture-in-picture"></iframe></div>
         <div class="song-info">
-          <h3>Shadow of the Day</h3>
-          <p class="song-artist">Linkin Park</p>
-          <dl>
-            <div><dt>Album</dt><dd>Minutes to Midnight</dd></div>
-            <div><dt>Released</dt><dd>May 2007</dd></div>
-          </dl>
-          <a class="song-link" href="https://open.spotify.com/track/0OYcEfskah1egYHjYRvbg1" target="_blank" rel="noopener">Open in Spotify &nearr;</a>
+          <div class="song-text">
+            <h3>Shadow of the Day</h3>
+            <p class="song-artist">Linkin Park</p>
+            <p class="song-meta"><span>Minutes to Midnight</span> &middot; <time datetime="2007">2007</time></p>
+          </div>
+          <a class="song-open" href="https://open.spotify.com/track/0OYcEfskah1egYHjYRvbg1" target="_blank" rel="noopener" aria-label="Open Shadow of the Day in Spotify" title="Open in Spotify"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
         </div>
       </article>
       <article class="song reveal">
         <div class="song-frame"><iframe class="song-player" title="Spotify player: Let Down by Radiohead" src="https://open.spotify.com/embed/track/4aOAzvRdOsZSwZIgwcdeL0?theme=0" width="440" height="152" loading="lazy" allow="encrypted-media; clipboard-write; fullscreen; picture-in-picture"></iframe></div>
         <div class="song-info">
-          <h3>Let Down</h3>
-          <p class="song-artist">Radiohead</p>
-          <dl>
-            <div><dt>Album</dt><dd>OK Computer</dd></div>
-            <div><dt>Released</dt><dd>May 1997</dd></div>
-          </dl>
-          <a class="song-link" href="https://open.spotify.com/track/4aOAzvRdOsZSwZIgwcdeL0" target="_blank" rel="noopener">Open in Spotify &nearr;</a>
+          <div class="song-text">
+            <h3>Let Down</h3>
+            <p class="song-artist">Radiohead</p>
+            <p class="song-meta"><span>OK Computer</span> &middot; <time datetime="1997">1997</time></p>
+          </div>
+          <a class="song-open" href="https://open.spotify.com/track/4aOAzvRdOsZSwZIgwcdeL0" target="_blank" rel="noopener" aria-label="Open Let Down in Spotify" title="Open in Spotify"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
         </div>
       </article>
       <article class="song reveal">
         <div class="song-frame"><iframe class="song-player" title="Spotify player: High and Dry by Radiohead" src="https://open.spotify.com/embed/track/2a1iMaoWQ5MnvLFBDv4qkf?theme=0" width="440" height="152" loading="lazy" allow="encrypted-media; clipboard-write; fullscreen; picture-in-picture"></iframe></div>
         <div class="song-info">
-          <h3>High and Dry</h3>
-          <p class="song-artist">Radiohead</p>
-          <dl>
-            <div><dt>Album</dt><dd>The Bends</dd></div>
-            <div><dt>Released</dt><dd>March 1995</dd></div>
-          </dl>
-          <a class="song-link" href="https://open.spotify.com/track/2a1iMaoWQ5MnvLFBDv4qkf" target="_blank" rel="noopener">Open in Spotify &nearr;</a>
+          <div class="song-text">
+            <h3>High and Dry</h3>
+            <p class="song-artist">Radiohead</p>
+            <p class="song-meta"><span>The Bends</span> &middot; <time datetime="1995">1995</time></p>
+          </div>
+          <a class="song-open" href="https://open.spotify.com/track/2a1iMaoWQ5MnvLFBDv4qkf" target="_blank" rel="noopener" aria-label="Open High and Dry in Spotify" title="Open in Spotify"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
         </div>
       </article>
       <article class="song reveal">
         <div class="song-frame"><iframe class="song-player" title="Spotify player: Street Spirit (Fade Out) by Radiohead" src="https://open.spotify.com/embed/track/2QwObYJWyJTiozvs0RI7CF?theme=0" width="440" height="152" loading="lazy" allow="encrypted-media; clipboard-write; fullscreen; picture-in-picture"></iframe></div>
         <div class="song-info">
-          <h3>Street Spirit (Fade Out)</h3>
-          <p class="song-artist">Radiohead</p>
-          <dl>
-            <div><dt>Album</dt><dd>The Bends</dd></div>
-            <div><dt>Released</dt><dd>March 1995</dd></div>
-          </dl>
-          <a class="song-link" href="https://open.spotify.com/track/2QwObYJWyJTiozvs0RI7CF" target="_blank" rel="noopener">Open in Spotify &nearr;</a>
+          <div class="song-text">
+            <h3>Street Spirit (Fade Out)</h3>
+            <p class="song-artist">Radiohead</p>
+            <p class="song-meta"><span>The Bends</span> &middot; <time datetime="1995">1995</time></p>
+          </div>
+          <a class="song-open" href="https://open.spotify.com/track/2QwObYJWyJTiozvs0RI7CF" target="_blank" rel="noopener" aria-label="Open Street Spirit (Fade Out) in Spotify" title="Open in Spotify"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
         </div>
       </article>
       <article class="song reveal">
         <div class="song-frame"><iframe class="song-player" title="Spotify player: Fake Plastic Trees by Radiohead" src="https://open.spotify.com/embed/track/73CKjW3vsUXRpy3NnX4H7F?theme=0" width="440" height="152" loading="lazy" allow="encrypted-media; clipboard-write; fullscreen; picture-in-picture"></iframe></div>
         <div class="song-info">
-          <h3>Fake Plastic Trees</h3>
-          <p class="song-artist">Radiohead</p>
-          <dl>
-            <div><dt>Album</dt><dd>The Bends</dd></div>
-            <div><dt>Released</dt><dd>March 1995</dd></div>
-          </dl>
-          <a class="song-link" href="https://open.spotify.com/track/73CKjW3vsUXRpy3NnX4H7F" target="_blank" rel="noopener">Open in Spotify &nearr;</a>
+          <div class="song-text">
+            <h3>Fake Plastic Trees</h3>
+            <p class="song-artist">Radiohead</p>
+            <p class="song-meta"><span>The Bends</span> &middot; <time datetime="1995">1995</time></p>
+          </div>
+          <a class="song-open" href="https://open.spotify.com/track/73CKjW3vsUXRpy3NnX4H7F" target="_blank" rel="noopener" aria-label="Open Fake Plastic Trees in Spotify" title="Open in Spotify"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
         </div>
       </article>
       <article class="song reveal">
         <div class="song-frame"><iframe class="song-player" title="Spotify player: Emsekni B Eydi by Ayloul" src="https://open.spotify.com/embed/track/4R97D5BbATpAJ30s4EY7a0?theme=0" width="440" height="152" loading="lazy" allow="encrypted-media; clipboard-write; fullscreen; picture-in-picture"></iframe></div>
         <div class="song-info">
-          <h3>Emsekni B Eydi</h3>
-          <p class="song-artist">Ayloul</p>
-          <dl>
-            <div><dt>Album</dt><dd>Salute To Al Ghor</dd></div>
-            <div><dt>Released</dt><dd>March 2019</dd></div>
-          </dl>
-          <a class="song-link" href="https://open.spotify.com/track/4R97D5BbATpAJ30s4EY7a0" target="_blank" rel="noopener">Open in Spotify &nearr;</a>
+          <div class="song-text">
+            <h3>Emsekni B Eydi</h3>
+            <p class="song-artist">Ayloul</p>
+            <p class="song-meta"><span>Salute To Al Ghor</span> &middot; <time datetime="2019">2019</time></p>
+          </div>
+          <a class="song-open" href="https://open.spotify.com/track/4R97D5BbATpAJ30s4EY7a0" target="_blank" rel="noopener" aria-label="Open Emsekni B Eydi in Spotify" title="Open in Spotify"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
         </div>
       </article>
       <article class="song reveal">
         <div class="song-frame"><iframe class="song-player" title="Spotify player: Ana Bakhaf Min El Commitment by JadaL" src="https://open.spotify.com/embed/track/5DJLUHviIEbqG1uXaoNzaq?theme=0" width="440" height="152" loading="lazy" allow="encrypted-media; clipboard-write; fullscreen; picture-in-picture"></iframe></div>
         <div class="song-info">
-          <h3>Ana Bakhaf Min El Commitment</h3>
-          <p class="song-artist">JadaL</p>
-          <dl>
-            <div><dt>Album</dt><dd>El Makina</dd></div>
-            <div><dt>Released</dt><dd>December 2012</dd></div>
-          </dl>
-          <a class="song-link" href="https://open.spotify.com/track/5DJLUHviIEbqG1uXaoNzaq" target="_blank" rel="noopener">Open in Spotify &nearr;</a>
+          <div class="song-text">
+            <h3>Ana Bakhaf Min El Commitment</h3>
+            <p class="song-artist">JadaL</p>
+            <p class="song-meta"><span>El Makina</span> &middot; <time datetime="2012">2012</time></p>
+          </div>
+          <a class="song-open" href="https://open.spotify.com/track/5DJLUHviIEbqG1uXaoNzaq" target="_blank" rel="noopener" aria-label="Open Ana Bakhaf Min El Commitment in Spotify" title="Open in Spotify"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
         </div>
       </article>
       <article class="song reveal">
         <div class="song-frame"><iframe class="song-player" title="Spotify player: Temporary Peace by Anathema" src="https://open.spotify.com/embed/track/182ANytzUvo2tZGHjSWlZV?theme=0" width="440" height="152" loading="lazy" allow="encrypted-media; clipboard-write; fullscreen; picture-in-picture"></iframe></div>
         <div class="song-info">
-          <h3>Temporary Peace</h3>
-          <p class="song-artist">Anathema</p>
-          <dl>
-            <div><dt>Album</dt><dd>Hindsight</dd></div>
-            <div><dt>Released</dt><dd>August 2008</dd></div>
-          </dl>
-          <a class="song-link" href="https://open.spotify.com/track/182ANytzUvo2tZGHjSWlZV" target="_blank" rel="noopener">Open in Spotify &nearr;</a>
+          <div class="song-text">
+            <h3>Temporary Peace</h3>
+            <p class="song-artist">Anathema</p>
+            <p class="song-meta"><span>Hindsight</span> &middot; <time datetime="2008">2008</time></p>
+          </div>
+          <a class="song-open" href="https://open.spotify.com/track/182ANytzUvo2tZGHjSWlZV" target="_blank" rel="noopener" aria-label="Open Temporary Peace in Spotify" title="Open in Spotify"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
         </div>
       </article>
       <article class="song reveal">
         <div class="song-frame"><iframe class="song-player" title="Spotify player: Salad Days by Mac DeMarco" src="https://open.spotify.com/embed/track/5VdaMUzoQetwxQwtWAd022?theme=0" width="440" height="152" loading="lazy" allow="encrypted-media; clipboard-write; fullscreen; picture-in-picture"></iframe></div>
         <div class="song-info">
-          <h3>Salad Days</h3>
-          <p class="song-artist">Mac DeMarco</p>
-          <dl>
-            <div><dt>Album</dt><dd>Salad Days</dd></div>
-            <div><dt>Released</dt><dd>April 2014</dd></div>
-          </dl>
-          <a class="song-link" href="https://open.spotify.com/track/5VdaMUzoQetwxQwtWAd022" target="_blank" rel="noopener">Open in Spotify &nearr;</a>
+          <div class="song-text">
+            <h3>Salad Days</h3>
+            <p class="song-artist">Mac DeMarco</p>
+            <p class="song-meta"><span>Salad Days</span> &middot; <time datetime="2014">2014</time></p>
+          </div>
+          <a class="song-open" href="https://open.spotify.com/track/5VdaMUzoQetwxQwtWAd022" target="_blank" rel="noopener" aria-label="Open Salad Days in Spotify" title="Open in Spotify"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
         </div>
       </article>
       <article class="song reveal">
         <div class="song-frame"><iframe class="song-player" title="Spotify player: Waving at the Window by Travis" src="https://open.spotify.com/embed/track/2es8qAxNGOGFgCcKDg1tga?theme=0" width="440" height="152" loading="lazy" allow="encrypted-media; clipboard-write; fullscreen; picture-in-picture"></iframe></div>
         <div class="song-info">
-          <h3>Waving at the Window</h3>
-          <p class="song-artist">Travis</p>
-          <dl>
-            <div><dt>Album</dt><dd>10 Songs</dd></div>
-            <div><dt>Released</dt><dd>October 2020</dd></div>
-          </dl>
-          <a class="song-link" href="https://open.spotify.com/track/2es8qAxNGOGFgCcKDg1tga" target="_blank" rel="noopener">Open in Spotify &nearr;</a>
+          <div class="song-text">
+            <h3>Waving at the Window</h3>
+            <p class="song-artist">Travis</p>
+            <p class="song-meta"><span>10 Songs</span> &middot; <time datetime="2020">2020</time></p>
+          </div>
+          <a class="song-open" href="https://open.spotify.com/track/2es8qAxNGOGFgCcKDg1tga" target="_blank" rel="noopener" aria-label="Open Waving at the Window in Spotify" title="Open in Spotify"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
         </div>
       </article>
       <article class="song reveal">
         <div class="song-frame"><iframe class="song-player" title="Spotify player: Love Lost by The Temper Trap" src="https://open.spotify.com/embed/track/0CWIrDQJ9A6vvyhwAzLDeF?theme=0" width="440" height="152" loading="lazy" allow="encrypted-media; clipboard-write; fullscreen; picture-in-picture"></iframe></div>
         <div class="song-info">
-          <h3>Love Lost</h3>
-          <p class="song-artist">The Temper Trap</p>
-          <dl>
-            <div><dt>Album</dt><dd>Conditions</dd></div>
-            <div><dt>Released</dt><dd>June 2009</dd></div>
-          </dl>
-          <a class="song-link" href="https://open.spotify.com/track/0CWIrDQJ9A6vvyhwAzLDeF" target="_blank" rel="noopener">Open in Spotify &nearr;</a>
+          <div class="song-text">
+            <h3>Love Lost</h3>
+            <p class="song-artist">The Temper Trap</p>
+            <p class="song-meta"><span>Conditions</span> &middot; <time datetime="2009">2009</time></p>
+          </div>
+          <a class="song-open" href="https://open.spotify.com/track/0CWIrDQJ9A6vvyhwAzLDeF" target="_blank" rel="noopener" aria-label="Open Love Lost in Spotify" title="Open in Spotify"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
         </div>
       </article>
       <article class="song reveal">
         <div class="song-frame"><iframe class="song-player" title="Spotify player: All I Wanted by Paramore" src="https://open.spotify.com/embed/track/1Bv3h7Vc4AaYA2BcSM3rVd?theme=0" width="440" height="152" loading="lazy" allow="encrypted-media; clipboard-write; fullscreen; picture-in-picture"></iframe></div>
         <div class="song-info">
-          <h3>All I Wanted</h3>
-          <p class="song-artist">Paramore</p>
-          <dl>
-            <div><dt>Album</dt><dd>Brand New Eyes</dd></div>
-            <div><dt>Released</dt><dd>September 2009</dd></div>
-          </dl>
-          <a class="song-link" href="https://open.spotify.com/track/1Bv3h7Vc4AaYA2BcSM3rVd" target="_blank" rel="noopener">Open in Spotify &nearr;</a>
+          <div class="song-text">
+            <h3>All I Wanted</h3>
+            <p class="song-artist">Paramore</p>
+            <p class="song-meta"><span>Brand New Eyes</span> &middot; <time datetime="2009">2009</time></p>
+          </div>
+          <a class="song-open" href="https://open.spotify.com/track/1Bv3h7Vc4AaYA2BcSM3rVd" target="_blank" rel="noopener" aria-label="Open All I Wanted in Spotify" title="Open in Spotify"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
         </div>
       </article>
       <article class="song reveal">
         <div class="song-frame"><iframe class="song-player" title="Spotify player: Lazarus by Porcupine Tree" src="https://open.spotify.com/embed/track/4xnztDfQLOzEBi5yxKAkhM?theme=0" width="440" height="152" loading="lazy" allow="encrypted-media; clipboard-write; fullscreen; picture-in-picture"></iframe></div>
         <div class="song-info">
-          <h3>Lazarus</h3>
-          <p class="song-artist">Porcupine Tree</p>
-          <dl>
-            <div><dt>Album</dt><dd>Deadwing</dd></div>
-            <div><dt>Released</dt><dd>March 2005</dd></div>
-          </dl>
-          <a class="song-link" href="https://open.spotify.com/track/4xnztDfQLOzEBi5yxKAkhM" target="_blank" rel="noopener">Open in Spotify &nearr;</a>
+          <div class="song-text">
+            <h3>Lazarus</h3>
+            <p class="song-artist">Porcupine Tree</p>
+            <p class="song-meta"><span>Deadwing</span> &middot; <time datetime="2005">2005</time></p>
+          </div>
+          <a class="song-open" href="https://open.spotify.com/track/4xnztDfQLOzEBi5yxKAkhM" target="_blank" rel="noopener" aria-label="Open Lazarus in Spotify" title="Open in Spotify"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
         </div>
       </article>
       <article class="song reveal">
         <div class="song-frame"><iframe class="song-player" title="Spotify player: Eden (Orchestra Version) by Hooverphonic" src="https://open.spotify.com/embed/track/7ILhXjYNalAtfI0sPC6rIM?theme=0" width="440" height="152" loading="lazy" allow="encrypted-media; clipboard-write; fullscreen; picture-in-picture"></iframe></div>
         <div class="song-info">
-          <h3>Eden (Orchestra Version)</h3>
-          <p class="song-artist">Hooverphonic</p>
-          <dl>
-            <div><dt>Album</dt><dd>With Orchestra</dd></div>
-            <div><dt>Released</dt><dd>March 2012</dd></div>
-          </dl>
-          <a class="song-link" href="https://open.spotify.com/track/7ILhXjYNalAtfI0sPC6rIM" target="_blank" rel="noopener">Open in Spotify &nearr;</a>
+          <div class="song-text">
+            <h3>Eden (Orchestra Version)</h3>
+            <p class="song-artist">Hooverphonic</p>
+            <p class="song-meta"><span>With Orchestra</span> &middot; <time datetime="2012">2012</time></p>
+          </div>
+          <a class="song-open" href="https://open.spotify.com/track/7ILhXjYNalAtfI0sPC6rIM" target="_blank" rel="noopener" aria-label="Open Eden (Orchestra Version) in Spotify" title="Open in Spotify"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
         </div>
       </article>
       <article class="song reveal">
         <div class="song-frame"><iframe class="song-player" title="Spotify player: Stolen Dance by Milky Chance" src="https://open.spotify.com/embed/track/6vECYJHxYmm3Ydt3fF01pE?theme=0" width="440" height="152" loading="lazy" allow="encrypted-media; clipboard-write; fullscreen; picture-in-picture"></iframe></div>
         <div class="song-info">
-          <h3>Stolen Dance</h3>
-          <p class="song-artist">Milky Chance</p>
-          <dl>
-            <div><dt>Album</dt><dd>Sadnecessary</dd></div>
-            <div><dt>Released</dt><dd>April 2013</dd></div>
-          </dl>
-          <a class="song-link" href="https://open.spotify.com/track/6vECYJHxYmm3Ydt3fF01pE" target="_blank" rel="noopener">Open in Spotify &nearr;</a>
+          <div class="song-text">
+            <h3>Stolen Dance</h3>
+            <p class="song-artist">Milky Chance</p>
+            <p class="song-meta"><span>Sadnecessary</span> &middot; <time datetime="2013">2013</time></p>
+          </div>
+          <a class="song-open" href="https://open.spotify.com/track/6vECYJHxYmm3Ydt3fF01pE" target="_blank" rel="noopener" aria-label="Open Stolen Dance in Spotify" title="Open in Spotify"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
         </div>
       </article>
       <article class="song reveal">
         <div class="song-frame"><iframe class="song-player" title="Spotify player: Tupelo Honey by Van Morrison" src="https://open.spotify.com/embed/track/3L0qKdGE8s6csz8JVS0ecw?theme=0" width="440" height="152" loading="lazy" allow="encrypted-media; clipboard-write; fullscreen; picture-in-picture"></iframe></div>
         <div class="song-info">
-          <h3>Tupelo Honey</h3>
-          <p class="song-artist">Van Morrison</p>
-          <dl>
-            <div><dt>Album</dt><dd>Tupelo Honey</dd></div>
-            <div><dt>Released</dt><dd>October 1971</dd></div>
-          </dl>
-          <a class="song-link" href="https://open.spotify.com/track/3L0qKdGE8s6csz8JVS0ecw" target="_blank" rel="noopener">Open in Spotify &nearr;</a>
+          <div class="song-text">
+            <h3>Tupelo Honey</h3>
+            <p class="song-artist">Van Morrison</p>
+            <p class="song-meta"><span>Tupelo Honey</span> &middot; <time datetime="1971">1971</time></p>
+          </div>
+          <a class="song-open" href="https://open.spotify.com/track/3L0qKdGE8s6csz8JVS0ecw" target="_blank" rel="noopener" aria-label="Open Tupelo Honey in Spotify" title="Open in Spotify"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
         </div>
       </article>
       <article class="song reveal">
         <div class="song-frame"><iframe class="song-player" title="Spotify player: Shape of My Heart by Sting" src="https://open.spotify.com/embed/track/6CKoWCWAqEVWVjpeoJXyNH?theme=0" width="440" height="152" loading="lazy" allow="encrypted-media; clipboard-write; fullscreen; picture-in-picture"></iframe></div>
         <div class="song-info">
-          <h3>Shape of My Heart</h3>
-          <p class="song-artist">Sting</p>
-          <dl>
-            <div><dt>Album</dt><dd>Ten Summoner’s Tales</dd></div>
-            <div><dt>Released</dt><dd>March 1993</dd></div>
-          </dl>
-          <a class="song-link" href="https://open.spotify.com/track/6CKoWCWAqEVWVjpeoJXyNH" target="_blank" rel="noopener">Open in Spotify &nearr;</a>
+          <div class="song-text">
+            <h3>Shape of My Heart</h3>
+            <p class="song-artist">Sting</p>
+            <p class="song-meta"><span>Ten Summoner’s Tales</span> &middot; <time datetime="1993">1993</time></p>
+          </div>
+          <a class="song-open" href="https://open.spotify.com/track/6CKoWCWAqEVWVjpeoJXyNH" target="_blank" rel="noopener" aria-label="Open Shape of My Heart in Spotify" title="Open in Spotify"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
         </div>
       </article>
       <article class="song reveal">
         <div class="song-frame"><iframe class="song-player" title="Spotify player: Shut Your Eyes by Snow Patrol" src="https://open.spotify.com/embed/track/1hoHsj9xwlnTFcUsWMW52P?theme=0" width="440" height="152" loading="lazy" allow="encrypted-media; clipboard-write; fullscreen; picture-in-picture"></iframe></div>
         <div class="song-info">
-          <h3>Shut Your Eyes</h3>
-          <p class="song-artist">Snow Patrol</p>
-          <dl>
-            <div><dt>Album</dt><dd>Eyes Open</dd></div>
-            <div><dt>Released</dt><dd>May 2006</dd></div>
-          </dl>
-          <a class="song-link" href="https://open.spotify.com/track/1hoHsj9xwlnTFcUsWMW52P" target="_blank" rel="noopener">Open in Spotify &nearr;</a>
+          <div class="song-text">
+            <h3>Shut Your Eyes</h3>
+            <p class="song-artist">Snow Patrol</p>
+            <p class="song-meta"><span>Eyes Open</span> &middot; <time datetime="2006">2006</time></p>
+          </div>
+          <a class="song-open" href="https://open.spotify.com/track/1hoHsj9xwlnTFcUsWMW52P" target="_blank" rel="noopener" aria-label="Open Shut Your Eyes in Spotify" title="Open in Spotify"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
         </div>
       </article>
       <article class="song reveal">
         <div class="song-frame"><iframe class="song-player" title="Spotify player: 99 Luftballons by Nena" src="https://open.spotify.com/embed/track/4ZhPLoMzZwewHLLjV1J15c?theme=0" width="440" height="152" loading="lazy" allow="encrypted-media; clipboard-write; fullscreen; picture-in-picture"></iframe></div>
         <div class="song-info">
-          <h3>99 Luftballons</h3>
-          <p class="song-artist">Nena</p>
-          <dl>
-            <div><dt>Album</dt><dd>Nena</dd></div>
-            <div><dt>Released</dt><dd>March 1983</dd></div>
-          </dl>
-          <a class="song-link" href="https://open.spotify.com/track/4ZhPLoMzZwewHLLjV1J15c" target="_blank" rel="noopener">Open in Spotify &nearr;</a>
+          <div class="song-text">
+            <h3>99 Luftballons</h3>
+            <p class="song-artist">Nena</p>
+            <p class="song-meta"><span>Nena</span> &middot; <time datetime="1983">1983</time></p>
+          </div>
+          <a class="song-open" href="https://open.spotify.com/track/4ZhPLoMzZwewHLLjV1J15c" target="_blank" rel="noopener" aria-label="Open 99 Luftballons in Spotify" title="Open in Spotify"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
         </div>
       </article>
       <article class="song reveal">
         <div class="song-frame"><iframe class="song-player" title="Spotify player: High Hopes by Pink Floyd" src="https://open.spotify.com/embed/track/236mI0lz8JdQjlmijARSwY?theme=0" width="440" height="152" loading="lazy" allow="encrypted-media; clipboard-write; fullscreen; picture-in-picture"></iframe></div>
         <div class="song-info">
-          <h3>High Hopes</h3>
-          <p class="song-artist">Pink Floyd</p>
-          <dl>
-            <div><dt>Album</dt><dd>The Division Bell</dd></div>
-            <div><dt>Released</dt><dd>March 1994</dd></div>
-          </dl>
-          <a class="song-link" href="https://open.spotify.com/track/236mI0lz8JdQjlmijARSwY" target="_blank" rel="noopener">Open in Spotify &nearr;</a>
+          <div class="song-text">
+            <h3>High Hopes</h3>
+            <p class="song-artist">Pink Floyd</p>
+            <p class="song-meta"><span>The Division Bell</span> &middot; <time datetime="1994">1994</time></p>
+          </div>
+          <a class="song-open" href="https://open.spotify.com/track/236mI0lz8JdQjlmijARSwY" target="_blank" rel="noopener" aria-label="Open High Hopes in Spotify" title="Open in Spotify"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
         </div>
       </article>
       <article class="song reveal">
         <div class="song-frame"><iframe class="song-player" title="Spotify player: I’m Gonna Be (500 Miles) by The Proclaimers" src="https://open.spotify.com/embed/track/67iAlVNDDdddxqSD2EZhFs?theme=0" width="440" height="152" loading="lazy" allow="encrypted-media; clipboard-write; fullscreen; picture-in-picture"></iframe></div>
         <div class="song-info">
-          <h3>I’m Gonna Be (500 Miles)</h3>
-          <p class="song-artist">The Proclaimers</p>
-          <dl>
-            <div><dt>Album</dt><dd>Sunshine on Leith</dd></div>
-            <div><dt>Released</dt><dd>1988</dd></div>
-          </dl>
-          <a class="song-link" href="https://open.spotify.com/track/67iAlVNDDdddxqSD2EZhFs" target="_blank" rel="noopener">Open in Spotify &nearr;</a>
+          <div class="song-text">
+            <h3>I’m Gonna Be (500 Miles)</h3>
+            <p class="song-artist">The Proclaimers</p>
+            <p class="song-meta"><span>Sunshine on Leith</span> &middot; <time datetime="1988">1988</time></p>
+          </div>
+          <a class="song-open" href="https://open.spotify.com/track/67iAlVNDDdddxqSD2EZhFs" target="_blank" rel="noopener" aria-label="Open I’m Gonna Be (500 Miles) in Spotify" title="Open in Spotify"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
         </div>
       </article>
       <article class="song reveal">
         <div class="song-frame"><iframe class="song-player" title="Spotify player: Please Forgive Me by David Gray" src="https://open.spotify.com/embed/track/2H0oiflYrs8PPjOxZ5TdIu?theme=0" width="440" height="152" loading="lazy" allow="encrypted-media; clipboard-write; fullscreen; picture-in-picture"></iframe></div>
         <div class="song-info">
-          <h3>Please Forgive Me</h3>
-          <p class="song-artist">David Gray</p>
-          <dl>
-            <div><dt>Album</dt><dd>White Ladder</dd></div>
-            <div><dt>Released</dt><dd>November 1998</dd></div>
-          </dl>
-          <a class="song-link" href="https://open.spotify.com/track/2H0oiflYrs8PPjOxZ5TdIu" target="_blank" rel="noopener">Open in Spotify &nearr;</a>
+          <div class="song-text">
+            <h3>Please Forgive Me</h3>
+            <p class="song-artist">David Gray</p>
+            <p class="song-meta"><span>White Ladder</span> &middot; <time datetime="1998">1998</time></p>
+          </div>
+          <a class="song-open" href="https://open.spotify.com/track/2H0oiflYrs8PPjOxZ5TdIu" target="_blank" rel="noopener" aria-label="Open Please Forgive Me in Spotify" title="Open in Spotify"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
         </div>
       </article>
       <article class="song reveal">
         <div class="song-frame"><iframe class="song-player" title="Spotify player: Secrets by OneRepublic" src="https://open.spotify.com/embed/track/1NhPKVLsHhFUHIOZ32QnS2?theme=0" width="440" height="152" loading="lazy" allow="encrypted-media; clipboard-write; fullscreen; picture-in-picture"></iframe></div>
         <div class="song-info">
-          <h3>Secrets</h3>
-          <p class="song-artist">OneRepublic</p>
-          <dl>
-            <div><dt>Album</dt><dd>Waking Up</dd></div>
-            <div><dt>Released</dt><dd>November 2009</dd></div>
-          </dl>
-          <a class="song-link" href="https://open.spotify.com/track/1NhPKVLsHhFUHIOZ32QnS2" target="_blank" rel="noopener">Open in Spotify &nearr;</a>
+          <div class="song-text">
+            <h3>Secrets</h3>
+            <p class="song-artist">OneRepublic</p>
+            <p class="song-meta"><span>Waking Up</span> &middot; <time datetime="2009">2009</time></p>
+          </div>
+          <a class="song-open" href="https://open.spotify.com/track/1NhPKVLsHhFUHIOZ32QnS2" target="_blank" rel="noopener" aria-label="Open Secrets in Spotify" title="Open in Spotify"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
         </div>
       </article>
       <article class="song reveal">
         <div class="song-frame"><iframe class="song-player" title="Spotify player: B.O.B. (Bombs Over Baghdad) by Outkast" src="https://open.spotify.com/embed/track/3WibbMr6canxRJXhNtAvLU?theme=0" width="440" height="152" loading="lazy" allow="encrypted-media; clipboard-write; fullscreen; picture-in-picture"></iframe></div>
         <div class="song-info">
-          <h3>B.O.B. (Bombs Over Baghdad)</h3>
-          <p class="song-artist">Outkast</p>
-          <dl>
-            <div><dt>Album</dt><dd>Stankonia</dd></div>
-            <div><dt>Released</dt><dd>October 2000</dd></div>
-          </dl>
-          <a class="song-link" href="https://open.spotify.com/track/3WibbMr6canxRJXhNtAvLU" target="_blank" rel="noopener">Open in Spotify &nearr;</a>
+          <div class="song-text">
+            <h3>B.O.B. (Bombs Over Baghdad)</h3>
+            <p class="song-artist">Outkast</p>
+            <p class="song-meta"><span>Stankonia</span> &middot; <time datetime="2000">2000</time></p>
+          </div>
+          <a class="song-open" href="https://open.spotify.com/track/3WibbMr6canxRJXhNtAvLU" target="_blank" rel="noopener" aria-label="Open B.O.B. (Bombs Over Baghdad) in Spotify" title="Open in Spotify"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
         </div>
       </article>
       <article class="song reveal">
         <div class="song-frame"><iframe class="song-player" title="Spotify player: Dream Machines by Big Deal" src="https://open.spotify.com/embed/track/2IKncGPtWTdS4rGkHDKeV3?theme=0" width="440" height="152" loading="lazy" allow="encrypted-media; clipboard-write; fullscreen; picture-in-picture"></iframe></div>
         <div class="song-info">
-          <h3>Dream Machines</h3>
-          <p class="song-artist">Big Deal</p>
-          <dl>
-            <div><dt>Album</dt><dd>June Gloom</dd></div>
-            <div><dt>Released</dt><dd>June 2013</dd></div>
-          </dl>
-          <a class="song-link" href="https://open.spotify.com/track/2IKncGPtWTdS4rGkHDKeV3" target="_blank" rel="noopener">Open in Spotify &nearr;</a>
+          <div class="song-text">
+            <h3>Dream Machines</h3>
+            <p class="song-artist">Big Deal</p>
+            <p class="song-meta"><span>June Gloom</span> &middot; <time datetime="2013">2013</time></p>
+          </div>
+          <a class="song-open" href="https://open.spotify.com/track/2IKncGPtWTdS4rGkHDKeV3" target="_blank" rel="noopener" aria-label="Open Dream Machines in Spotify" title="Open in Spotify"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
         </div>
       </article>
       <article class="song reveal">
         <div class="song-frame"><iframe class="song-player" title="Spotify player: Once by Roo Panes" src="https://open.spotify.com/embed/track/4Dcl3FClh4RfcBdOvC5O3f?theme=0" width="440" height="152" loading="lazy" allow="encrypted-media; clipboard-write; fullscreen; picture-in-picture"></iframe></div>
         <div class="song-info">
-          <h3>Once</h3>
-          <p class="song-artist">Roo Panes</p>
-          <dl>
-            <div><dt>Album</dt><dd>Little Giant</dd></div>
-            <div><dt>Released</dt><dd>October 2014</dd></div>
-          </dl>
-          <a class="song-link" href="https://open.spotify.com/track/4Dcl3FClh4RfcBdOvC5O3f" target="_blank" rel="noopener">Open in Spotify &nearr;</a>
+          <div class="song-text">
+            <h3>Once</h3>
+            <p class="song-artist">Roo Panes</p>
+            <p class="song-meta"><span>Little Giant</span> &middot; <time datetime="2014">2014</time></p>
+          </div>
+          <a class="song-open" href="https://open.spotify.com/track/4Dcl3FClh4RfcBdOvC5O3f" target="_blank" rel="noopener" aria-label="Open Once in Spotify" title="Open in Spotify"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
         </div>
       </article>
       <article class="song reveal">
         <div class="song-frame"><iframe class="song-player" title="Spotify player: Trouble by Coldplay" src="https://open.spotify.com/embed/track/0R8P9KfGJCDULmlEoBagcO?theme=0" width="440" height="152" loading="lazy" allow="encrypted-media; clipboard-write; fullscreen; picture-in-picture"></iframe></div>
         <div class="song-info">
-          <h3>Trouble</h3>
-          <p class="song-artist">Coldplay</p>
-          <dl>
-            <div><dt>Album</dt><dd>Parachutes</dd></div>
-            <div><dt>Released</dt><dd>July 2000</dd></div>
-          </dl>
-          <a class="song-link" href="https://open.spotify.com/track/0R8P9KfGJCDULmlEoBagcO" target="_blank" rel="noopener">Open in Spotify &nearr;</a>
+          <div class="song-text">
+            <h3>Trouble</h3>
+            <p class="song-artist">Coldplay</p>
+            <p class="song-meta"><span>Parachutes</span> &middot; <time datetime="2000">2000</time></p>
+          </div>
+          <a class="song-open" href="https://open.spotify.com/track/0R8P9KfGJCDULmlEoBagcO" target="_blank" rel="noopener" aria-label="Open Trouble in Spotify" title="Open in Spotify"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
         </div>
       </article>
       <article class="song reveal">
         <div class="song-frame"><iframe class="song-player" title="Spotify player: Read My Mind by The Killers" src="https://open.spotify.com/embed/track/7cX4PJz1old9fyFI8RlfgW?theme=0" width="440" height="152" loading="lazy" allow="encrypted-media; clipboard-write; fullscreen; picture-in-picture"></iframe></div>
         <div class="song-info">
-          <h3>Read My Mind</h3>
-          <p class="song-artist">The Killers</p>
-          <dl>
-            <div><dt>Album</dt><dd>Sam’s Town</dd></div>
-            <div><dt>Released</dt><dd>September 2006</dd></div>
-          </dl>
-          <a class="song-link" href="https://open.spotify.com/track/7cX4PJz1old9fyFI8RlfgW" target="_blank" rel="noopener">Open in Spotify &nearr;</a>
+          <div class="song-text">
+            <h3>Read My Mind</h3>
+            <p class="song-artist">The Killers</p>
+            <p class="song-meta"><span>Sam’s Town</span> &middot; <time datetime="2006">2006</time></p>
+          </div>
+          <a class="song-open" href="https://open.spotify.com/track/7cX4PJz1old9fyFI8RlfgW" target="_blank" rel="noopener" aria-label="Open Read My Mind in Spotify" title="Open in Spotify"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
         </div>
       </article>
       </div>
