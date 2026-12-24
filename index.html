@@ -24,7 +24,7 @@
       try { t = localStorage.getItem('theme'); } catch (e) {}
       if (t !== 'light' && t !== 'dark') t = window.matchMedia && matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
       document.documentElement.setAttribute('data-theme', t);
-      document.querySelector('meta[name=theme-color]').content = t === 'light' ? '#0f2547' : '#0b1017';
+      document.querySelector('meta[name=theme-color]').content = t === 'light' ? '#f5f7fa' : '#0b1017';
     })();
   </script>
   <style>
@@ -491,25 +491,28 @@
     /* Light theme */
     :root[data-theme="light"] {
       color-scheme: light;
-      --bg: #e6edf6;
+      --bg: #f5f7fa;
       --card: #ffffff;
-      --text: #12233c;
-      --muted: #4a5b72;
-      --accent: #1d4ed8;
-      --accent-2: #0f4c8a;
+      --text: #14202e;
+      --muted: #556372;
+      --accent: #2563eb;
+      --accent-2: #0b7285;
       --palo: #e8481c;
-      --border: #c6d3e3;
+      --border: #d8e0e9;
       --gold: #8a6210;
     }
     [data-theme="light"] .bg-glow { opacity: .55; }
-    [data-theme="light"] .hub-tip { background: rgba(255,255,255,.88); border-color: rgba(15,76,138,.3); }
+    [data-theme="light"] .eyebrow { background: rgba(255,255,255,.8); }
+    [data-theme="light"] .hub-tip { background: rgba(255,255,255,.88); border-color: rgba(11,114,133,.3); }
+    [data-theme="light"] .tabs { background: rgba(245,247,250,.86); }
+    [data-theme="light"] .btn { background: linear-gradient(135deg, rgba(37,99,235,.12), rgba(11,114,133,.07)); }
     [data-theme="light"] li, [data-theme="light"] .sase p { color: #2d3b4a; }
     [data-theme="light"] .card.expired { opacity: .85; }
     [data-theme="light"] .flag, [data-theme="light"] .ph-loc .flag { box-shadow: 0 0 0 1px rgba(20,32,46,.18); }
-    [data-theme="light"] .song-tag, [data-theme="light"] .subtabs button, [data-theme="light"] .more-btn { border-color: rgba(15,76,138,.35); }
-    [data-theme="light"] .more-btn { background: rgba(15,76,138,.06); }
-    [data-theme="light"] .more-btn:hover { background: rgba(15,76,138,.12); }
-    [data-theme="light"] .subtabs button.active { background: #12305c; color: #fff; border-color: transparent; }
+    [data-theme="light"] .song-tag, [data-theme="light"] .subtabs button, [data-theme="light"] .more-btn { border-color: rgba(11,114,133,.35); }
+    [data-theme="light"] .more-btn { background: rgba(11,114,133,.06); }
+    [data-theme="light"] .more-btn:hover { background: rgba(11,114,133,.12); }
+    [data-theme="light"] .subtabs button.active { color: #fff; border-color: transparent; }
     [data-theme="light"] .sk .tag { background: #f3f6f9; color: #3b4957; }
     [data-theme="light"] .sk.palo .tag { background: rgba(232,72,28,.07); color: var(--text); }
     [data-theme="light"] .photo, [data-theme="light"] .book { box-shadow: 0 8px 24px rgba(20,32,46,.09); }
@@ -520,22 +523,7 @@
     [data-theme="light"] .cm-box { background: #fff; border-color: var(--border); box-shadow: 0 20px 50px rgba(20,32,46,.25); }
     [data-theme="light"] .cm-embed:not([hidden]) { box-shadow: inset 0 0 0 1px rgba(20,32,46,.08), 0 10px 26px rgba(20,32,46,.14); }
     [data-theme="light"] .cm-verified { color: var(--accent-2); }
-    [data-theme="light"] .cm-link { background: #12305c; color: #fff; box-shadow: 0 8px 20px rgba(18,48,92,.25); }
-    /* Dark blue header, menu and footer: these keep the dark theme's text colours */
-    [data-theme="light"] header.hero, [data-theme="light"] .tabs, [data-theme="light"] footer {
-      --card: #16325c; --text: #eef4fb; --muted: #afc0d8; --accent: #3b82f6; --accent-2: #5fd4ee; --palo: #fa582d; --border: rgba(255,255,255,.16);
-      color: var(--text);
-    }
-    [data-theme="light"] header.hero {
-      background:
-        radial-gradient(45% 90% at 88% 0%, rgba(34,211,238,.20), transparent 70%),
-        radial-gradient(50% 90% at 8% 0%, rgba(59,130,246,.34), transparent 72%),
-        linear-gradient(180deg, #0f2547, #12305c);
-    }
-    [data-theme="light"] .eyebrow { background: rgba(255,255,255,.07); }
-    [data-theme="light"] .tabs { background: rgba(15,37,71,.95); }
-    [data-theme="light"] footer { background: #0f2547; border-top: 0; color: var(--muted); }
-    [data-theme="light"] h2, [data-theme="light"] h3, [data-theme="light"] h4, [data-theme="light"] .pl-stats b { color: #12305c; }
+    [data-theme="light"] .cm-link { color: #fff; }
     /* Spotify has no light player: turn the dark one light, leaving the album cover as it is */
     [data-theme="light"] .song-player { background: #1f1f1f; }
     [data-theme="light"] .song-frame { isolation: isolate; box-shadow: 0 0 0 1px var(--border); }
@@ -1617,8 +1605,8 @@
     var line = '34,211,238', glow = '165,243,252', dot = '59,130,246', dotNear = '125,211,252';
     function ink() {
       var L = document.documentElement.getAttribute('data-theme') === 'light';
-      line = L ? '15,76,138' : '34,211,238'; glow = L ? '18,48,92' : '165,243,252';
-      dot = L ? '37,99,235' : '59,130,246'; dotNear = L ? '15,76,138' : '125,211,252';
+      line = L ? '11,114,133' : '34,211,238'; glow = L ? '8,90,106' : '165,243,252';
+      dot = L ? '37,99,235' : '59,130,246'; dotNear = L ? '11,114,133' : '125,211,252';
     }
     ink();
     window.addEventListener('themechange', ink);
@@ -1951,7 +1939,7 @@
     }
     function apply(t) {
       root.setAttribute('data-theme', t);
-      document.querySelector('meta[name=theme-color]').content = t === 'light' ? '#0f2547' : '#0b1017';
+      document.querySelector('meta[name=theme-color]').content = t === 'light' ? '#f5f7fa' : '#0b1017';
       label();
       window.dispatchEvent(new Event('themechange'));
     }
