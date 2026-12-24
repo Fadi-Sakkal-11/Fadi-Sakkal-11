@@ -248,6 +248,7 @@
     @media (prefers-reduced-motion: reduce) { .song { transition: none; } .song:hover, .song:focus-within { transform: none; } }
     .song-frame { flex: none; width: 100%; height: 152px; position: relative; overflow: hidden; border-radius: 15px; }
     .song-player { display: block; width: 100%; height: 152px; border: 0; background: #0e141e; }
+    .goal-fx { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 50; pointer-events: none; }
     .fly-note { position: fixed; z-index: 50; pointer-events: none; line-height: 1; opacity: 0; }
     .song-info { flex: 1; display: flex; align-items: center; gap: 14px; min-width: 0; padding: 14px 8px 8px 10px; }
     .song-text { flex: 1; min-width: 0; }
@@ -1856,6 +1857,81 @@
     document.querySelectorAll('.pl-head').forEach(function (h) {
       h.addEventListener('click', function () { var d = h.closest('.player').querySelector('.pl-more'); d.open = !d.open; });
     });
+    // Players: opening the details scores a goal, with confetti in red and white.
+    (function () {
+      if (!window.matchMedia || !window.requestAnimationFrame) { return; }
+      var calm = matchMedia('(prefers-reduced-motion: reduce)'), running = null;
+      function goal(card) {
+        if (running) { running(); }
+        var W = innerWidth, H = innerHeight, dpr = Math.min(devicePixelRatio || 1, 2), box = card.getBoundingClientRect();
+        var cv = document.createElement('canvas'), c = cv.getContext('2d');
+        cv.className = 'goal-fx'; cv.setAttribute('aria-hidden', 'true');
+        cv.width = W * dpr; cv.height = H * dpr;
+        document.body.appendChild(cv);
+        var gw = Math.min(270, W * .62), gh = gw * .5;
+        var gx = W < 770 ? (W - gw) / 2 : box.right - gw - 28;
+        var gy = Math.max(70, Math.min(H - gh - 30, box.top + 24));
+        var hx = gx + gw * .64, hy = gy + gh * .36, sx = Math.max(20, box.left + 30), sy = Math.min(H - 20, gy + gh + 170), R = gw * .062;
+        var fill = getComputedStyle(document.documentElement).getPropertyValue('--card').trim() || '#141c26';
+        var HIT = .7, END = 3, t0 = null, stop = false, bits = [], colors = ['#dc052d', '#ffffff', '#ff5a6e', '#f5c542'];
+        for (var i = 0; i < 110; i++) {
+          var an = -Math.PI / 2 + (Math.random() - .5) * 2.6, v = 170 + Math.random() * 330;
+          bits.push({ x: Math.cos(an) * v, y: Math.sin(an) * v, w: 5 + Math.random() * 5, h: 7 + Math.random() * 6, r: Math.random() * 6, s: (Math.random() - .5) * 14, k: colors[i % 4] });
+        }
+        function net(x, y, b) {
+          var dx = x - hx, dy = y - hy, f = b * Math.exp(-(dx * dx + dy * dy) / (gw * gw * .022));
+          return [x + dx * f * .5, y + dy * f * .5 + f * 9];
+        }
+        function drawBall(x, y, r, rot) {
+          c.save(); c.translate(x, y); c.rotate(rot);
+          c.beginPath(); c.arc(0, 0, r, 0, 7); c.fillStyle = '#fff'; c.fill(); c.save(); c.clip();
+          c.fillStyle = c.strokeStyle = '#1b2129'; c.lineWidth = r * .09;
+          function penta(px, py, q, o) { c.beginPath(); for (var k = 0; k < 5; k++) { var g = o + k * Math.PI * .4; c.lineTo(px + Math.cos(g) * q, py + Math.sin(g) * q); } c.closePath(); c.fill(); }
+          penta(0, 0, r * .36, 0);
+          for (var m = 0; m < 5; m++) { var g = m * Math.PI * .4; c.beginPath(); c.moveTo(Math.cos(g) * r * .36, Math.sin(g) * r * .36); c.lineTo(Math.cos(g) * r * .7, Math.sin(g) * r * .7); c.stroke(); penta(Math.cos(g) * r * .98, Math.sin(g) * r * .98, r * .34, g + Math.PI); }
+          c.restore(); c.lineWidth = 1; c.strokeStyle = 'rgba(20,28,38,.55)'; c.beginPath(); c.arc(0, 0, r, 0, 7); c.stroke(); c.restore();
+        }
+        function frame(now) {
+          if (stop) { return; }
+          if (t0 === null) { t0 = now; }
+          var t = (now - t0) / 1000;
+          if (t > END) { done(); return; }
+          c.setTransform(dpr, 0, 0, dpr, 0, 0); c.clearRect(0, 0, W, H);
+          var after = t - HIT, show = Math.min(1, t / .18) * Math.min(1, Math.max(0, (2.5 - t) / .4));
+          var bulge = after < 0 ? 0 : Math.exp(-after * 3.2) * Math.cos(after * 11), n, m, q;
+          c.globalAlpha = show * .92; c.fillStyle = fill; c.fillRect(gx, gy, gw, gh);
+          c.globalAlpha = show; c.strokeStyle = 'rgba(140,155,175,.75)'; c.lineWidth = 1;
+          for (n = 1; n < 18; n++) { c.beginPath(); for (m = 0; m <= 18; m++) { q = net(gx + gw * n / 18, gy + gh * m / 18, bulge); c.lineTo(q[0], q[1]); } c.stroke(); }
+          for (n = 1; n < 9; n++) { c.beginPath(); for (m = 0; m <= 36; m++) { q = net(gx + gw * m / 36, gy + gh * n / 9, bulge); c.lineTo(q[0], q[1]); } c.stroke(); }
+          c.lineJoin = 'round'; c.beginPath(); c.moveTo(gx, gy + gh); c.lineTo(gx, gy); c.lineTo(gx + gw, gy); c.lineTo(gx + gw, gy + gh);
+          c.strokeStyle = '#7d8a9a'; c.lineWidth = 8; c.stroke(); c.strokeStyle = '#fff'; c.lineWidth = 6; c.stroke();
+          if (after < 0) {
+            var u = Math.max(0, t - .1) / (HIT - .1), e = 1 - (1 - u) * (1 - u) * .6 - (1 - u) * .4;
+            drawBall(sx + (hx - sx) * e, sy + (hy - sy) * e - Math.sin(Math.PI * e) * 60, R * (2.3 - 1.3 * e), t * 13);
+          } else {
+            var floor = gy + gh - R, d = Math.max(0, after - .12), fall = hy + 700 * d * d;
+            if (fall > floor) { var td = d - Math.sqrt((floor - hy) / 700); fall = floor - Math.abs(Math.sin(td * 9)) * 16 * Math.exp(-td * 4); }
+            drawBall(hx + Math.min(d, .8) * 14, fall, R, HIT * 13 + after * 1.5);
+          }
+          if (after > 0) {
+            var drag = (1 - Math.exp(-after * 1.9)) / 1.9;
+            c.globalAlpha = Math.min(1, Math.max(0, (END - t) / .7));
+            bits.forEach(function (b) {
+              c.save(); c.translate(hx + b.x * drag * 1.5, hy + b.y * drag * 1.5 + 95 * after * after); c.rotate(b.r + b.s * after); c.scale(1, Math.cos(b.r + after * 8));
+              c.fillStyle = b.k; c.fillRect(-b.w / 2, -b.h / 2, b.w, b.h); c.strokeStyle = 'rgba(20,28,38,.18)'; c.lineWidth = .6; c.strokeRect(-b.w / 2, -b.h / 2, b.w, b.h); c.restore();
+            });
+          }
+          requestAnimationFrame(frame);
+        }
+        function done() { stop = true; cv.remove(); if (running === done) { running = null; } }
+        running = done;
+        setTimeout(done, END * 1000 + 600);
+        requestAnimationFrame(frame);
+      }
+      document.querySelectorAll('.pl-more').forEach(function (d) {
+        d.addEventListener('toggle', function () { if (d.open) { if (!calm.matches) { goal(d.closest('.player')); } } else if (running) { running(); } });
+      });
+    })();
     // Music: the first songs only, the rest on request (their players load only then).
     (function () {
       var FIRST = 6, songs = Array.prototype.slice.call(document.querySelectorAll('.song')), btn = document.getElementById('songMore'), all = false;
