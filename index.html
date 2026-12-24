@@ -16,6 +16,17 @@
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "ProfilePage", "url": "https://fadi-sakkal-11.github.io/Fadi-Sakkal-11/", "mainEntity": {"@type": "Person", "name": "Fadi Sakkal", "jobTitle": "Network Security Engineer", "url": "https://fadi-sakkal-11.github.io/Fadi-Sakkal-11/", "worksFor": {"@type": "Organization", "name": "CANCOM"}, "address": {"@type": "PostalAddress", "addressLocality": "Kaiserslautern", "addressCountry": "DE"}, "alumniOf": [{"@type": "CollegeOrUniversity", "name": "University of Stuttgart"}, {"@type": "CollegeOrUniversity", "name": "University of Aleppo"}], "knowsAbout": ["Network security", "Palo Alto Networks", "Next-generation firewalls", "SASE"], "sameAs": ["https://www.linkedin.com/in/fadi-sakkal/", "https://www.credly.com/users/fadi-sakkal11", "https://github.com/Fadi-Sakkal-11"]}}</script>
+  <meta name="theme-color" content="#0b1017">
+  <script>
+    // Theme: the visitor's own choice, otherwise the device setting
+    (function () {
+      var t = null;
+      try { t = localStorage.getItem('theme'); } catch (e) {}
+      if (t !== 'light' && t !== 'dark') t = window.matchMedia && matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+      document.documentElement.setAttribute('data-theme', t);
+      document.querySelector('meta[name=theme-color]').content = t === 'light' ? '#f5f7fa' : '#0b1017';
+    })();
+  </script>
   <style>
     :root {
       --bg: #0b1017;
@@ -467,6 +478,52 @@
       to   { opacity: 1; transform: none; }
     }
 
+    /* Light and dark switch */
+    .theme-btn { position: absolute; top: 0; right: 1.5rem; z-index: 2; width: 44px; height: 44px; display: inline-grid; place-items: center; border-radius: 50%; border: 1px solid var(--border); background: var(--card); color: var(--text); cursor: pointer; pointer-events: auto; transition: border-color .2s ease, color .2s ease; }
+    .theme-btn:hover { border-color: var(--accent-2); color: var(--accent-2); }
+    .theme-btn:focus-visible { outline: 2px solid var(--accent-2); outline-offset: 3px; }
+    .theme-btn svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+    .theme-btn .moon { display: none; }
+    :root[data-theme="light"] .theme-btn .moon { display: block; }
+    :root[data-theme="light"] .theme-btn .sun { display: none; }
+
+    /* Light theme */
+    :root[data-theme="light"] {
+      color-scheme: light;
+      --bg: #f5f7fa;
+      --card: #ffffff;
+      --text: #14202e;
+      --muted: #556372;
+      --accent: #2563eb;
+      --accent-2: #0b7285;
+      --palo: #e8481c;
+      --border: #d8e0e9;
+      --gold: #8a6210;
+    }
+    [data-theme="light"] .bg-glow { opacity: .55; }
+    [data-theme="light"] .eyebrow { background: rgba(255,255,255,.8); }
+    [data-theme="light"] .hub-tip { background: rgba(255,255,255,.88); border-color: rgba(11,114,133,.3); }
+    [data-theme="light"] .tabs { background: rgba(245,247,250,.86); }
+    [data-theme="light"] .btn { background: linear-gradient(135deg, rgba(37,99,235,.12), rgba(11,114,133,.07)); }
+    [data-theme="light"] li, [data-theme="light"] .sase p { color: #2d3b4a; }
+    [data-theme="light"] .card.expired { opacity: .85; }
+    [data-theme="light"] .flag, [data-theme="light"] .ph-loc .flag { box-shadow: 0 0 0 1px rgba(20,32,46,.18); }
+    [data-theme="light"] .song-tag, [data-theme="light"] .subtabs button, [data-theme="light"] .more-btn { border-color: rgba(11,114,133,.35); }
+    [data-theme="light"] .more-btn { background: rgba(11,114,133,.06); }
+    [data-theme="light"] .more-btn:hover { background: rgba(11,114,133,.12); }
+    [data-theme="light"] .subtabs button.active { color: #fff; border-color: transparent; }
+    [data-theme="light"] .sk .tag { background: #f3f6f9; color: #3b4957; }
+    [data-theme="light"] .sk.palo .tag { background: rgba(232,72,28,.07); color: var(--text); }
+    [data-theme="light"] .photo, [data-theme="light"] .book { box-shadow: 0 8px 24px rgba(20,32,46,.09); }
+    [data-theme="light"] .pl-shirt, [data-theme="light"] .pl-top .pl-shirt, [data-theme="light"] .pl-natshirt { filter: drop-shadow(0 0 1px rgba(20,32,46,.55)) drop-shadow(0 5px 8px rgba(20,32,46,.22)); }
+    [data-theme="light"] .pl-mini { filter: drop-shadow(0 0 1px rgba(20,32,46,.6)); }
+    [data-theme="light"] .bk-progress { background: rgba(20,32,46,.1); }
+    [data-theme="light"] .cm { background: rgba(20,32,46,.45); }
+    [data-theme="light"] .cm-box { background: #fff; border-color: var(--border); box-shadow: 0 20px 50px rgba(20,32,46,.25); }
+    [data-theme="light"] .cm-embed:not([hidden]) { box-shadow: inset 0 0 0 1px rgba(20,32,46,.08), 0 10px 26px rgba(20,32,46,.14); }
+    [data-theme="light"] .cm-verified { color: var(--accent-2); }
+    [data-theme="light"] .cm-link { color: #fff; }
+
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after {
         animation: none !important;
@@ -486,6 +543,10 @@
 
 <header class="hero">
   <div class="container">
+    <button type="button" class="theme-btn" id="themeBtn" aria-label="Switch to light mode" title="Switch to light mode">
+      <svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2.500M12 19v2.500M2.500 12H5M19 12h2.500M5.300 5.300l1.800 1.800M16.900 16.900l1.800 1.800M5.300 18.700l1.800-1.800M16.900 7.100l1.800-1.800"/></svg>
+      <svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.500A8.500 8.500 0 0 1 9.500 4a8.500 8.500 0 1 0 10.500 10.500z"/></svg>
+    </button>
     <h1 class="name">Fadi Sakkal</h1>
     <div class="title"><span id="typed">Security Engineer</span><span class="caret" aria-hidden="true">|</span></div>
     <p class="intro">
@@ -673,42 +734,42 @@
     <div class="cards">
       <div class="card reveal d1 card-link">
         <div class="bw-head">
-          <svg class="chess-icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="#22d3ee" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M7 6H4.5a2.5 2.5 0 0 0 2.5 4M17 6h2.5a2.5 2.5 0 0 1-2.5 4"/><path d="M12 14v3M9 17h6M8 20.5h8"/></svg>
+          <svg class="chess-icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="var(--accent-2)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M7 6H4.5a2.5 2.5 0 0 0 2.5 4M17 6h2.5a2.5 2.5 0 0 1-2.5 4"/><path d="M12 14v3M9 17h6M8 20.5h8"/></svg>
           <h3>FC Bayern München</h3>
         </div>
         <div class="meta" style="color: var(--muted); margin-top: .6rem;">Supporter of the club. <a href="#fcbayern" style="color: var(--accent-2);">See my favourite players</a></div>
       </div>
       <div class="card reveal d2">
         <div class="bw-head">
-          <svg class="chess-icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="#22d3ee" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h4l2-3h6l2 3h4v11H3z"/><circle cx="12" cy="13" r="3.5"/></svg>
+          <svg class="chess-icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="var(--accent-2)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h4l2-3h6l2 3h4v11H3z"/><circle cx="12" cy="13" r="3.5"/></svg>
           <h3>Photography</h3>
         </div>
         <div class="meta" style="color: var(--muted); margin-top: .6rem;">Amateur photographer with a Nikon Z fc. <a href="#photography" style="color: var(--accent-2);">See my photos</a></div>
       </div>
       <div class="card reveal d1">
         <div class="bw-head">
-          <svg class="chess-icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="#22d3ee" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h11a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6z"/><path d="M6 17h13"/><path d="M9 7h6M9 10.5h4"/><path d="M14.5 3v6l1.25-1 1.25 1V3"/></svg>
+          <svg class="chess-icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="var(--accent-2)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h11a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6z"/><path d="M6 17h13"/><path d="M9 7h6M9 10.5h4"/><path d="M14.5 3v6l1.25-1 1.25 1V3"/></svg>
           <h3>Reading</h3>
         </div>
         <div class="meta" style="color: var(--muted); margin-top: .6rem;">Books I am reading and have finished. <a href="#books" style="color: var(--accent-2);">See my books</a></div>
       </div>
       <div class="card reveal d3">
         <div class="bw-head">
-          <svg class="chess-icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="#22d3ee" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.500v5M10 4.500h4"/><path d="M12 7.500c-1.200-1.300-5.500-1.500-6.500 1.300-.8 2.300 1.200 4.300 2.500 6.700h8c1.300-2.400 3.300-4.400 2.500-6.700-1-2.800-5.300-2.600-6.500-1.300z"/><path d="M8 15.500l-.8 3h9.600l-.8-3M6 21.500h12"/></svg>
+          <svg class="chess-icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="var(--accent-2)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.500v5M10 4.500h4"/><path d="M12 7.500c-1.200-1.300-5.500-1.500-6.500 1.300-.8 2.300 1.200 4.300 2.500 6.700h8c1.300-2.400 3.300-4.400 2.500-6.700-1-2.800-5.300-2.600-6.500-1.300z"/><path d="M8 15.500l-.8 3h9.600l-.8-3M6 21.500h12"/></svg>
           <h3>Chess</h3>
         </div>
         <div class="meta" style="color: var(--muted); margin-top: .6rem;">Playing chess as a hobby.</div>
       </div>
       <div class="card reveal d2">
         <div class="bw-head">
-          <svg class="chess-icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="#22d3ee" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V6l10-2v12"/><circle cx="6" cy="18" r="3"/><circle cx="16" cy="16" r="3"/></svg>
+          <svg class="chess-icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="var(--accent-2)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V6l10-2v12"/><circle cx="6" cy="18" r="3"/><circle cx="16" cy="16" r="3"/></svg>
           <h3>Music</h3>
         </div>
         <div class="meta" style="color: var(--muted); margin-top: .6rem;">Music I keep coming back to. <a href="#music" style="color: var(--accent-2);">See my music</a></div>
       </div>
       <div class="card reveal d3">
         <div class="bw-head">
-          <svg class="chess-icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="#22d3ee" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 17V11a4 4 0 0 1 4-4M13 17V11a4 4 0 0 1 4-4"/></svg>
+          <svg class="chess-icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="var(--accent-2)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 17V11a4 4 0 0 1 4-4M13 17V11a4 4 0 0 1 4-4"/></svg>
           <h3>Quotes</h3>
         </div>
         <div class="meta" style="color: var(--muted); margin-top: .6rem;">Words I live by. <a href="#quotes" style="color: var(--accent-2);">See my quotes</a></div>
@@ -1531,6 +1592,14 @@
     var tip = document.getElementById('hub-tip');
     if (!c || !c.getContext) return;
     var ctx = c.getContext('2d');
+    var line = '34,211,238', glow = '165,243,252', dot = '59,130,246', dotNear = '125,211,252';
+    function ink() {
+      var L = document.documentElement.getAttribute('data-theme') === 'light';
+      line = L ? '11,114,133' : '34,211,238'; glow = L ? '8,90,106' : '165,243,252';
+      dot = L ? '37,99,235' : '59,130,246'; dotNear = L ? '11,114,133' : '125,211,252';
+    }
+    ink();
+    window.addEventListener('themechange', ink);
 
     var HUBS = [
       { key: 'users', fx: 0.14, fy: 0.42, title: 'Users and branches', can: 'Zero trust access, SD-WAN', vendors: 'Palo Alto Networks · Zscaler · Cisco' },
@@ -1606,7 +1675,7 @@
             var a = (1 - d / LINK) * 0.3;
             var md = Math.min(Math.hypot(n.x - mx, n.y - my), Math.hypot(m.x - mx, m.y - my));
             if (md < MOUSE) a += (1 - md / MOUSE) * 0.45;
-            ctx.strokeStyle = 'rgba(34,211,238,' + Math.min(a, 0.85).toFixed(3) + ')';
+            ctx.strokeStyle = 'rgba(' + line + ',' + Math.min(a, 0.85).toFixed(3) + ')';
             ctx.lineWidth = 1;
             ctx.beginPath(); ctx.moveTo(n.x, n.y); ctx.lineTo(m.x, m.y); ctx.stroke();
           }
@@ -1617,7 +1686,7 @@
       for (i = 0; i < nodes.length; i++) {
         n = nodes[i];
         var near = Math.hypot(n.x - mx, n.y - my) < MOUSE;
-        ctx.fillStyle = near ? 'rgba(125,211,252,0.95)' : 'rgba(59,130,246,0.7)';
+        ctx.fillStyle = near ? 'rgba(' + dotNear + ',0.95)' : 'rgba(' + dot + ',0.7)';
         ctx.beginPath(); ctx.arc(n.x, n.y, near ? 2.2 : 1.5, 0, Math.PI * 2); ctx.fill();
       }
 
@@ -1637,8 +1706,8 @@
         if (q.p >= 1) return false;
         var x = q.a.x + (q.b.x - q.a.x) * q.p, y = q.a.y + (q.b.y - q.a.y) * q.p;
         var g = ctx.createRadialGradient(x, y, 0, x, y, 6);
-        g.addColorStop(0, 'rgba(165,243,252,0.9)');
-        g.addColorStop(1, 'rgba(34,211,238,0)');
+        g.addColorStop(0, 'rgba(' + glow + ',0.9)');
+        g.addColorStop(1, 'rgba(' + line + ',0)');
         ctx.fillStyle = g;
         ctx.beginPath(); ctx.arc(x, y, 6, 0, Math.PI * 2); ctx.fill();
         return true;
@@ -1650,12 +1719,12 @@
         var breathe = 0.5 + 0.5 * Math.sin(t / 900 + hb.phase);
         ctx.beginPath();
         ctx.arc(hb.x, hb.y, 12 + breathe * 2 + (isH ? 3 : 0), 0, Math.PI * 2);
-        ctx.strokeStyle = 'rgba(34,211,238,' + (isH ? 0.8 : 0.22 + breathe * 0.1).toFixed(3) + ')';
+        ctx.strokeStyle = 'rgba(' + line + ',' + (isH ? 0.8 : 0.22 + breathe * 0.1).toFixed(3) + ')';
         ctx.lineWidth = 1;
         ctx.stroke();
         ctx.beginPath();
         ctx.arc(hb.x, hb.y, 2.5, 0, Math.PI * 2);
-        ctx.fillStyle = isH ? 'rgba(165,243,252,1)' : 'rgba(34,211,238,0.7)';
+        ctx.fillStyle = isH ? 'rgba(' + glow + ',1)' : 'rgba(' + line + ',0.7)';
         ctx.fill();
       });
 
@@ -1847,6 +1916,35 @@
     closeBtn.addEventListener('click', close);
     modal.addEventListener('click', function (e) { if (e.target === modal) close(); });
     document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !modal.hidden) close(); });
+  })();
+</script>
+<script>
+  // Light and dark switch
+  (function () {
+    var root = document.documentElement, btn = document.getElementById('themeBtn');
+    var mq = window.matchMedia ? matchMedia('(prefers-color-scheme: light)') : null;
+    function label() {
+      var l = 'Switch to ' + (root.getAttribute('data-theme') === 'light' ? 'dark' : 'light') + ' mode';
+      btn.setAttribute('aria-label', l); btn.title = l;
+    }
+    function apply(t) {
+      root.setAttribute('data-theme', t);
+      document.querySelector('meta[name=theme-color]').content = t === 'light' ? '#f5f7fa' : '#0b1017';
+      label();
+      window.dispatchEvent(new Event('themechange'));
+    }
+    btn.addEventListener('click', function () {
+      var t = root.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
+      try { localStorage.setItem('theme', t); } catch (e) {}
+      apply(t);
+    });
+    // No choice made yet: keep following the device
+    if (mq && mq.addEventListener) mq.addEventListener('change', function (e) {
+      var saved = null;
+      try { saved = localStorage.getItem('theme'); } catch (x) {}
+      if (!saved) apply(e.matches ? 'light' : 'dark');
+    });
+    label();
   })();
 </script>
 <script data-goatcounter="https://fadi11.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
